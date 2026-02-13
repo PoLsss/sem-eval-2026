@@ -1,0 +1,345 @@
+2026-01-15 15:26:38,514 - INFO - ======================================================================
+2026-01-15 15:26:38,514 - INFO - MULTI-TURN RAG RETRIEVAL PIPELINE - TEST PHASE
+2026-01-15 15:26:38,514 - INFO - ======================================================================
+2026-01-15 15:26:38,514 - INFO - Configuration:
+2026-01-15 15:26:38,514 - INFO -   Embedding Model: BAAI/bge-m3
+2026-01-15 15:26:38,514 - INFO -   Device: cpu
+2026-01-15 15:26:38,514 - INFO -   Retrieval K: 20
+2026-01-15 15:26:38,514 - INFO -   Final K (after rerank): 10
+2026-01-15 15:26:38,514 - INFO -   Input File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 15:26:38,514 - INFO -   Output File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 15:26:38,515 - INFO - ======================================================================
+
+2026-01-15 15:26:38,515 - INFO - Initializing pipeline components...
+2026-01-15 15:26:40,973 - INFO - Loading embedding model: BAAI/bge-m3
+2026-01-15 15:26:40,974 - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2026-01-15 15:26:47,183 - INFO - Model loaded on device: cpu
+2026-01-15 15:26:47,183 - INFO - Max sequence length: 8192
+2026-01-15 15:26:47,183 - INFO - Components initialized
+2026-01-15 15:26:47,183 - INFO - Loading queries from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 15:26:47,185 - INFO - Loaded 507 queries from 4 collections
+2026-01-15 15:26:47,185 - INFO -   - fiqa: 77 queries
+2026-01-15 15:26:47,185 - INFO -   - ibmcloud: 131 queries
+2026-01-15 15:26:47,185 - INFO -   - clapnq: 142 queries
+2026-01-15 15:26:47,185 - INFO -   - govt: 157 queries
+2026-01-15 15:26:47,185 - INFO - ======================================================================
+2026-01-15 15:26:47,185 - INFO - Processing Collection: fiqa
+2026-01-15 15:26:47,186 - INFO - Number of queries: 77
+2026-01-15 15:26:47,186 - INFO - ======================================================================
+2026-01-15 15:26:47,186 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 15:26:47,186 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 15:26:47,424 - INFO - Loaded 61022 documents from corpus
+2026-01-15 15:26:47,431 - INFO - Corpus stats: {'total_documents': 61022, 'total_characters': 45868331, 'avg_document_length': 751.6687588082987}
+2026-01-15 15:26:47,431 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 15:26:47,432 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 15:26:47,515 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/faiss.index
+2026-01-15 15:26:47,518 - INFO - Loaded 61022 document IDs
+2026-01-15 15:26:47,518 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 61022, 'num_doc_ids': 61022}
+2026-01-15 15:26:47,518 - INFO - Retrieving top-20 documents...
+2026-01-15 15:26:47,518 - INFO - Retrieving top-20 documents for 77 queries...
+2026-01-15 15:26:47,518 - INFO - Encoding 77 queries...
+2026-01-15 15:26:47,518 - INFO - Encoding 77 texts...
+2026-01-15 15:26:50,120 - INFO - Encoded 77 texts. Shape: (77, 1024)
+2026-01-15 15:26:50,441 - INFO - Retrieved results for 77 queries
+2026-01-15 15:26:50,441 - INFO - Retrieved documents for 77 queries
+2026-01-15 15:26:50,442 - INFO - ======================================================================
+2026-01-15 15:26:50,442 - INFO - Processing Collection: ibmcloud
+2026-01-15 15:26:50,442 - INFO - Number of queries: 131
+2026-01-15 15:26:50,442 - INFO - ======================================================================
+2026-01-15 15:26:50,442 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-15 15:26:50,442 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-15 15:26:50,953 - INFO - Loaded 72442 documents from corpus
+2026-01-15 15:26:50,963 - INFO - Corpus stats: {'total_documents': 72442, 'total_characters': 109636956, 'avg_document_length': 1513.4446315673229}
+2026-01-15 15:26:50,963 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud
+2026-01-15 15:26:50,964 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud
+2026-01-15 15:26:51,143 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud/faiss.index
+2026-01-15 15:26:51,148 - INFO - Loaded 72442 document IDs
+2026-01-15 15:26:51,149 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 72442, 'num_doc_ids': 72442}
+2026-01-15 15:26:51,149 - INFO - Retrieving top-20 documents...
+2026-01-15 15:26:51,149 - INFO - Retrieving top-20 documents for 131 queries...
+2026-01-15 15:26:51,149 - INFO - Encoding 131 queries...
+2026-01-15 15:26:51,149 - INFO - Encoding 131 texts...
+2026-01-15 15:26:54,223 - INFO - Encoded 131 texts. Shape: (131, 1024)
+2026-01-15 15:26:54,815 - INFO - Retrieved results for 131 queries
+2026-01-15 15:26:54,815 - INFO - Retrieved documents for 131 queries
+2026-01-15 15:26:54,815 - INFO - ======================================================================
+2026-01-15 15:26:54,815 - INFO - Processing Collection: clapnq
+2026-01-15 15:26:54,815 - INFO - Number of queries: 142
+2026-01-15 15:26:54,815 - INFO - ======================================================================
+2026-01-15 15:26:54,815 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-15 15:26:54,815 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-15 15:26:55,830 - INFO - Loaded 183408 documents from corpus
+2026-01-15 15:26:55,857 - INFO - Corpus stats: {'total_documents': 183408, 'total_characters': 117369541, 'avg_document_length': 639.9368675303149}
+2026-01-15 15:26:55,857 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq
+2026-01-15 15:26:55,857 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq
+2026-01-15 15:26:56,315 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq/faiss.index
+2026-01-15 15:26:56,328 - INFO - Loaded 183408 document IDs
+2026-01-15 15:26:56,328 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 183408, 'num_doc_ids': 183408}
+2026-01-15 15:26:56,328 - INFO - Retrieving top-20 documents...
+2026-01-15 15:26:56,328 - INFO - Retrieving top-20 documents for 142 queries...
+2026-01-15 15:26:56,328 - INFO - Encoding 142 queries...
+2026-01-15 15:26:56,328 - INFO - Encoding 142 texts...
+2026-01-15 15:26:59,127 - INFO - Encoded 142 texts. Shape: (142, 1024)
+2026-01-15 15:27:00,739 - INFO - Retrieved results for 142 queries
+2026-01-15 15:27:00,740 - INFO - Retrieved documents for 142 queries
+2026-01-15 15:27:00,740 - INFO - ======================================================================
+2026-01-15 15:27:00,740 - INFO - Processing Collection: govt
+2026-01-15 15:27:00,740 - INFO - Number of queries: 157
+2026-01-15 15:27:00,740 - INFO - ======================================================================
+2026-01-15 15:27:00,740 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-15 15:27:00,740 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-15 15:27:01,455 - INFO - Loaded 49607 documents from corpus
+2026-01-15 15:27:01,461 - INFO - Corpus stats: {'total_documents': 49607, 'total_characters': 84739489, 'avg_document_length': 1708.216360594271}
+2026-01-15 15:27:01,461 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt
+2026-01-15 15:27:01,461 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt
+2026-01-15 15:27:01,619 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt/faiss.index
+2026-01-15 15:27:01,624 - INFO - Loaded 49607 document IDs
+2026-01-15 15:27:01,624 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 49607, 'num_doc_ids': 49607}
+2026-01-15 15:27:01,624 - INFO - Retrieving top-20 documents...
+2026-01-15 15:27:01,624 - INFO - Retrieving top-20 documents for 157 queries...
+2026-01-15 15:27:01,624 - INFO - Encoding 157 queries...
+2026-01-15 15:27:01,624 - INFO - Encoding 157 texts...
+2026-01-15 15:27:06,187 - INFO - Encoded 157 texts. Shape: (157, 1024)
+2026-01-15 15:27:06,669 - INFO - Retrieved results for 157 queries
+2026-01-15 15:27:06,669 - INFO - Retrieved documents for 157 queries
+2026-01-15 15:27:06,670 - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 15:27:06,802 - INFO - ✓ Results saved: 507 queries
+2026-01-15 15:27:06,802 - INFO - ✓ Output file: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 15:27:06,802 - INFO - 
+======================================================================
+2026-01-15 15:27:06,803 - INFO - PIPELINE COMPLETED SUCCESSFULLY!
+2026-01-15 15:27:06,803 - INFO - ======================================================================
+2026-01-15 15:27:06,803 - INFO - Total queries processed: 507
+2026-01-15 15:27:06,803 - INFO - Collections processed: 4
+2026-01-15 15:27:06,803 - INFO - Output file: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 15:27:06,803 - INFO - ======================================================================
+2026-01-15 16:41:22,567 - INFO - ======================================================================
+2026-01-15 16:41:22,567 - INFO - MULTI-TURN RAG RETRIEVAL PIPELINE - TEST PHASE
+2026-01-15 16:41:22,567 - INFO - ======================================================================
+2026-01-15 16:41:22,567 - INFO - Configuration:
+2026-01-15 16:41:22,567 - INFO -   Embedding Model: BAAI/bge-m3
+2026-01-15 16:41:22,567 - INFO -   Device: cpu
+2026-01-15 16:41:22,567 - INFO -   Retrieval K: 20
+2026-01-15 16:41:22,567 - INFO -   Final K (after rerank): 10
+2026-01-15 16:41:22,567 - INFO -   Input File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:41:22,567 - INFO -   Output File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:41:22,567 - INFO - ======================================================================
+
+2026-01-15 16:41:22,567 - INFO - Initializing pipeline components...
+2026-01-15 16:41:24,954 - INFO - Loading embedding model: BAAI/bge-m3
+2026-01-15 16:41:24,955 - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2026-01-15 16:41:32,265 - INFO - Model loaded on device: cpu
+2026-01-15 16:41:32,265 - INFO - Max sequence length: 8192
+2026-01-15 16:41:32,265 - INFO - Components initialized
+2026-01-15 16:41:32,265 - INFO - Loading queries from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:41:32,267 - INFO - Loaded 507 queries from 4 collections
+2026-01-15 16:41:32,267 - INFO -   - fiqa: 77 queries
+2026-01-15 16:41:32,267 - INFO -   - ibmcloud: 131 queries
+2026-01-15 16:41:32,267 - INFO -   - clapnq: 142 queries
+2026-01-15 16:41:32,267 - INFO -   - govt: 157 queries
+2026-01-15 16:41:32,267 - INFO - ======================================================================
+2026-01-15 16:41:32,268 - INFO - Processing Collection: fiqa
+2026-01-15 16:41:32,268 - INFO - Number of queries: 77
+2026-01-15 16:41:32,268 - INFO - ======================================================================
+2026-01-15 16:41:32,268 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 16:41:32,268 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 16:41:32,519 - INFO - Loaded 61022 documents from corpus
+2026-01-15 16:41:32,526 - INFO - Corpus stats: {'total_documents': 61022, 'total_characters': 45868331, 'avg_document_length': 751.6687588082987}
+2026-01-15 16:41:32,526 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 16:41:32,526 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 16:41:32,652 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/faiss.index
+2026-01-15 16:41:32,656 - INFO - Loaded 61022 document IDs
+2026-01-15 16:41:32,656 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 61022, 'num_doc_ids': 61022}
+2026-01-15 16:41:32,656 - INFO - Retrieving top-20 documents...
+2026-01-15 16:41:32,656 - INFO - Retrieving top-20 documents for 77 queries...
+2026-01-15 16:41:32,656 - INFO - Encoding 77 queries...
+2026-01-15 16:41:32,656 - INFO - Encoding 77 texts...
+2026-01-15 16:41:35,078 - INFO - Encoded 77 texts. Shape: (77, 1024)
+2026-01-15 16:41:35,387 - INFO - Retrieved results for 77 queries
+2026-01-15 16:41:35,387 - INFO - Retrieved documents for 77 queries
+2026-01-15 16:41:35,387 - INFO - ======================================================================
+2026-01-15 16:41:35,387 - INFO - Processing Collection: ibmcloud
+2026-01-15 16:41:35,387 - INFO - Number of queries: 131
+2026-01-15 16:41:35,387 - INFO - ======================================================================
+2026-01-15 16:41:35,388 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-15 16:41:35,388 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-15 16:41:36,120 - INFO - Loaded 72442 documents from corpus
+2026-01-15 16:41:36,131 - INFO - Corpus stats: {'total_documents': 72442, 'total_characters': 109636956, 'avg_document_length': 1513.4446315673229}
+2026-01-15 16:41:36,131 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud
+2026-01-15 16:41:36,131 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud
+2026-01-15 16:41:36,219 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud/faiss.index
+2026-01-15 16:41:36,224 - INFO - Loaded 72442 document IDs
+2026-01-15 16:41:36,224 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 72442, 'num_doc_ids': 72442}
+2026-01-15 16:41:36,224 - INFO - Retrieving top-20 documents...
+2026-01-15 16:41:36,224 - INFO - Retrieving top-20 documents for 131 queries...
+2026-01-15 16:41:36,224 - INFO - Encoding 131 queries...
+2026-01-15 16:41:36,224 - INFO - Encoding 131 texts...
+2026-01-15 16:41:39,218 - INFO - Encoded 131 texts. Shape: (131, 1024)
+2026-01-15 16:41:39,821 - INFO - Retrieved results for 131 queries
+2026-01-15 16:41:39,821 - INFO - Retrieved documents for 131 queries
+2026-01-15 16:41:39,821 - INFO - ======================================================================
+2026-01-15 16:41:39,821 - INFO - Processing Collection: clapnq
+2026-01-15 16:41:39,821 - INFO - Number of queries: 142
+2026-01-15 16:41:39,821 - INFO - ======================================================================
+2026-01-15 16:41:39,821 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-15 16:41:39,821 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-15 16:41:40,875 - INFO - Loaded 183408 documents from corpus
+2026-01-15 16:41:40,903 - INFO - Corpus stats: {'total_documents': 183408, 'total_characters': 117369541, 'avg_document_length': 639.9368675303149}
+2026-01-15 16:41:40,903 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq
+2026-01-15 16:41:40,903 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq
+2026-01-15 16:41:41,347 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq/faiss.index
+2026-01-15 16:41:41,359 - INFO - Loaded 183408 document IDs
+2026-01-15 16:41:41,360 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 183408, 'num_doc_ids': 183408}
+2026-01-15 16:41:41,360 - INFO - Retrieving top-20 documents...
+2026-01-15 16:41:41,360 - INFO - Retrieving top-20 documents for 142 queries...
+2026-01-15 16:41:41,360 - INFO - Encoding 142 queries...
+2026-01-15 16:41:41,360 - INFO - Encoding 142 texts...
+2026-01-15 16:41:44,205 - INFO - Encoded 142 texts. Shape: (142, 1024)
+2026-01-15 16:41:45,806 - INFO - Retrieved results for 142 queries
+2026-01-15 16:41:45,806 - INFO - Retrieved documents for 142 queries
+2026-01-15 16:41:45,806 - INFO - ======================================================================
+2026-01-15 16:41:45,806 - INFO - Processing Collection: govt
+2026-01-15 16:41:45,806 - INFO - Number of queries: 157
+2026-01-15 16:41:45,806 - INFO - ======================================================================
+2026-01-15 16:41:45,806 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-15 16:41:45,806 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-15 16:41:46,261 - INFO - Loaded 49607 documents from corpus
+2026-01-15 16:41:46,268 - INFO - Corpus stats: {'total_documents': 49607, 'total_characters': 84739489, 'avg_document_length': 1708.216360594271}
+2026-01-15 16:41:46,268 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt
+2026-01-15 16:41:46,268 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt
+2026-01-15 16:41:46,366 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt/faiss.index
+2026-01-15 16:41:46,371 - INFO - Loaded 49607 document IDs
+2026-01-15 16:41:46,371 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 49607, 'num_doc_ids': 49607}
+2026-01-15 16:41:46,371 - INFO - Retrieving top-20 documents...
+2026-01-15 16:41:46,371 - INFO - Retrieving top-20 documents for 157 queries...
+2026-01-15 16:41:46,371 - INFO - Encoding 157 queries...
+2026-01-15 16:41:46,371 - INFO - Encoding 157 texts...
+2026-01-15 16:41:50,608 - INFO - Encoded 157 texts. Shape: (157, 1024)
+2026-01-15 16:41:51,099 - INFO - Retrieved results for 157 queries
+2026-01-15 16:41:51,099 - INFO - Retrieved documents for 157 queries
+2026-01-15 16:41:51,099 - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:41:51,233 - INFO - ✓ Results saved: 507 queries
+2026-01-15 16:41:51,234 - INFO - ✓ Output file: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:41:51,234 - INFO - 
+======================================================================
+2026-01-15 16:41:51,234 - INFO - PIPELINE COMPLETED SUCCESSFULLY!
+2026-01-15 16:41:51,234 - INFO - ======================================================================
+2026-01-15 16:41:51,234 - INFO - Total queries processed: 507
+2026-01-15 16:41:51,234 - INFO - Collections processed: 4
+2026-01-15 16:41:51,234 - INFO - Output file: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:41:51,234 - INFO - ======================================================================
+2026-01-15 16:58:44,903 - INFO - ======================================================================
+2026-01-15 16:58:44,903 - INFO - MULTI-TURN RAG RETRIEVAL PIPELINE - TEST PHASE
+2026-01-15 16:58:44,903 - INFO - ======================================================================
+2026-01-15 16:58:44,903 - INFO - Configuration:
+2026-01-15 16:58:44,903 - INFO -   Embedding Model: BAAI/bge-m3
+2026-01-15 16:58:44,903 - INFO -   Device: cpu
+2026-01-15 16:58:44,903 - INFO -   Retrieval K: 20
+2026-01-15 16:58:44,903 - INFO -   Final K (after rerank): 10
+2026-01-15 16:58:44,903 - INFO -   Input File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:58:44,903 - INFO -   Output File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:58:44,903 - INFO - ======================================================================
+
+2026-01-15 16:58:44,903 - INFO - Initializing pipeline components...
+2026-01-15 16:58:47,288 - INFO - Loading embedding model: BAAI/bge-m3
+2026-01-15 16:58:47,289 - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2026-01-15 16:58:54,069 - INFO - Model loaded on device: cpu
+2026-01-15 16:58:54,069 - INFO - Max sequence length: 8192
+2026-01-15 16:58:54,069 - INFO - Components initialized
+2026-01-15 16:58:54,069 - INFO - Loading queries from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:58:54,071 - INFO - Loaded 507 queries from 4 collections
+2026-01-15 16:58:54,071 - INFO -   - fiqa: 77 queries
+2026-01-15 16:58:54,071 - INFO -   - ibmcloud: 131 queries
+2026-01-15 16:58:54,071 - INFO -   - clapnq: 142 queries
+2026-01-15 16:58:54,071 - INFO -   - govt: 157 queries
+2026-01-15 16:58:54,071 - INFO - ======================================================================
+2026-01-15 16:58:54,071 - INFO - Processing Collection: fiqa
+2026-01-15 16:58:54,071 - INFO - Number of queries: 77
+2026-01-15 16:58:54,071 - INFO - ======================================================================
+2026-01-15 16:58:54,071 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 16:58:54,071 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 16:58:54,319 - INFO - Loaded 61022 documents from corpus
+2026-01-15 16:58:54,326 - INFO - Corpus stats: {'total_documents': 61022, 'total_characters': 45868331, 'avg_document_length': 751.6687588082987}
+2026-01-15 16:58:54,327 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 16:58:54,327 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 16:58:54,476 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/faiss.index
+2026-01-15 16:58:54,480 - INFO - Loaded 61022 document IDs
+2026-01-15 16:58:54,480 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 61022, 'num_doc_ids': 61022}
+2026-01-15 16:58:54,480 - INFO - Retrieving top-20 documents...
+2026-01-15 16:58:54,480 - INFO - Retrieving top-20 documents for 77 queries...
+2026-01-15 16:58:54,480 - INFO - Encoding 77 queries...
+2026-01-15 16:58:54,480 - INFO - Encoding 77 texts...
+2026-01-15 16:58:56,972 - INFO - Encoded 77 texts. Shape: (77, 1024)
+2026-01-15 16:58:57,279 - INFO - Retrieved results for 77 queries
+2026-01-15 16:58:57,279 - INFO - Retrieved documents for 77 queries
+2026-01-15 16:58:57,279 - INFO - ======================================================================
+2026-01-15 16:58:57,279 - INFO - Processing Collection: ibmcloud
+2026-01-15 16:58:57,279 - INFO - Number of queries: 131
+2026-01-15 16:58:57,279 - INFO - ======================================================================
+2026-01-15 16:58:57,280 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-15 16:58:57,280 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-15 16:58:58,010 - INFO - Loaded 72442 documents from corpus
+2026-01-15 16:58:58,021 - INFO - Corpus stats: {'total_documents': 72442, 'total_characters': 109636956, 'avg_document_length': 1513.4446315673229}
+2026-01-15 16:58:58,021 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud
+2026-01-15 16:58:58,021 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud
+2026-01-15 16:58:58,112 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud/faiss.index
+2026-01-15 16:58:58,117 - INFO - Loaded 72442 document IDs
+2026-01-15 16:58:58,117 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 72442, 'num_doc_ids': 72442}
+2026-01-15 16:58:58,117 - INFO - Retrieving top-20 documents...
+2026-01-15 16:58:58,117 - INFO - Retrieving top-20 documents for 131 queries...
+2026-01-15 16:58:58,118 - INFO - Encoding 131 queries...
+2026-01-15 16:58:58,118 - INFO - Encoding 131 texts...
+2026-01-15 16:59:01,178 - INFO - Encoded 131 texts. Shape: (131, 1024)
+2026-01-15 16:59:01,788 - INFO - Retrieved results for 131 queries
+2026-01-15 16:59:01,788 - INFO - Retrieved documents for 131 queries
+2026-01-15 16:59:01,788 - INFO - ======================================================================
+2026-01-15 16:59:01,788 - INFO - Processing Collection: clapnq
+2026-01-15 16:59:01,788 - INFO - Number of queries: 142
+2026-01-15 16:59:01,788 - INFO - ======================================================================
+2026-01-15 16:59:01,789 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-15 16:59:01,789 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-15 16:59:02,833 - INFO - Loaded 183408 documents from corpus
+2026-01-15 16:59:02,860 - INFO - Corpus stats: {'total_documents': 183408, 'total_characters': 117369541, 'avg_document_length': 639.9368675303149}
+2026-01-15 16:59:02,860 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq
+2026-01-15 16:59:02,860 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq
+2026-01-15 16:59:03,338 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq/faiss.index
+2026-01-15 16:59:03,350 - INFO - Loaded 183408 document IDs
+2026-01-15 16:59:03,351 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 183408, 'num_doc_ids': 183408}
+2026-01-15 16:59:03,351 - INFO - Retrieving top-20 documents...
+2026-01-15 16:59:03,351 - INFO - Retrieving top-20 documents for 142 queries...
+2026-01-15 16:59:03,351 - INFO - Encoding 142 queries...
+2026-01-15 16:59:03,351 - INFO - Encoding 142 texts...
+2026-01-15 16:59:06,138 - INFO - Encoded 142 texts. Shape: (142, 1024)
+2026-01-15 16:59:07,748 - INFO - Retrieved results for 142 queries
+2026-01-15 16:59:07,748 - INFO - Retrieved documents for 142 queries
+2026-01-15 16:59:07,748 - INFO - ======================================================================
+2026-01-15 16:59:07,748 - INFO - Processing Collection: govt
+2026-01-15 16:59:07,748 - INFO - Number of queries: 157
+2026-01-15 16:59:07,748 - INFO - ======================================================================
+2026-01-15 16:59:07,748 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-15 16:59:07,749 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-15 16:59:08,203 - INFO - Loaded 49607 documents from corpus
+2026-01-15 16:59:08,210 - INFO - Corpus stats: {'total_documents': 49607, 'total_characters': 84739489, 'avg_document_length': 1708.216360594271}
+2026-01-15 16:59:08,210 - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt
+2026-01-15 16:59:08,210 - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt
+2026-01-15 16:59:08,298 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt/faiss.index
+2026-01-15 16:59:08,303 - INFO - Loaded 49607 document IDs
+2026-01-15 16:59:08,303 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 49607, 'num_doc_ids': 49607}
+2026-01-15 16:59:08,303 - INFO - Retrieving top-20 documents...
+2026-01-15 16:59:08,303 - INFO - Retrieving top-20 documents for 157 queries...
+2026-01-15 16:59:08,303 - INFO - Encoding 157 queries...
+2026-01-15 16:59:08,303 - INFO - Encoding 157 texts...
+2026-01-15 16:59:12,473 - INFO - Encoded 157 texts. Shape: (157, 1024)
+2026-01-15 16:59:12,960 - INFO - Retrieved results for 157 queries
+2026-01-15 16:59:12,960 - INFO - Retrieved documents for 157 queries
+2026-01-15 16:59:12,960 - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:59:13,097 - INFO - ✓ Results saved: 507 queries
+2026-01-15 16:59:13,097 - INFO - ✓ Output file: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:59:13,097 - INFO - 
+======================================================================
+2026-01-15 16:59:13,097 - INFO - PIPELINE COMPLETED SUCCESSFULLY!
+2026-01-15 16:59:13,097 - INFO - ======================================================================
+2026-01-15 16:59:13,097 - INFO - Total queries processed: 507
+2026-01-15 16:59:13,097 - INFO - Collections processed: 4
+2026-01-15 16:59:13,097 - INFO - Output file: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:59:13,097 - INFO - ======================================================================

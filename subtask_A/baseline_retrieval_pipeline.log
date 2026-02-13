@@ -1,0 +1,1120 @@
+2026-01-10 10:40:03,770 - __main__ - INFO - Loading embedding model: BAAI/bge-m3
+2026-01-10 10:40:03,771 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2026-01-10 10:40:10,501 - __main__ - INFO - Model loaded on device: cpu
+2026-01-10 10:40:10,501 - __main__ - INFO - Max sequence length: 8192
+2026-01-10 10:40:10,501 - __main__ - INFO - Starting retrieval pipeline for all datasets and query types
+2026-01-10 10:40:10,501 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:10,501 - __main__ - INFO - Running retrieval pipeline for clapnq - questions
+2026-01-10 10:40:10,501 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:10,501 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-10 10:40:10,501 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-10 10:40:11,509 - __main__ - INFO - Loaded 183408 documents from corpus
+2026-01-10 10:40:11,535 - __main__ - INFO - Corpus stats: {'total_documents': 183408, 'total_characters': 117369541, 'avg_document_length': 639.9368675303149}
+2026-01-10 10:40:11,536 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/clapnq
+2026-01-10 10:40:11,536 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/clapnq
+2026-01-10 10:40:11,851 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/clapnq/faiss.index
+2026-01-10 10:40:11,863 - __main__ - INFO - Loaded 183408 document IDs
+2026-01-10 10:40:11,863 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 183408, 'num_doc_ids': 183408}
+2026-01-10 10:40:11,863 - __main__ - INFO - Loading queries from subtask_A/input_data/clapnq_questions_input.jsonl
+2026-01-10 10:40:11,863 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/clapnq_questions_input.jsonl
+2026-01-10 10:40:11,864 - __main__ - INFO - Loaded 208 queries from MTRAGEval input
+2026-01-10 10:40:11,864 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:11,864 - __main__ - INFO - Sample query of questions: ([Query(query_id='dd6b6ffd177f2b311abe676261279d2f<::>2', text='where do the arizona cardinals play this week\nDo the Arizona Cardinals play outside the US?'), Query(query_id='dd6b6ffd177f2b311abe676261279d2f<::>3', text='where do the arizona cardinals play this week\nDo the Arizona Cardinals play outside the US?\nAre the Arizona Cardinals and the Chicago Cardinals the same team?')]
+2026-01-10 10:40:11,864 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:11,864 - __main__ - INFO - Query stats: {'total_queries': 208, 'total_characters': 48211, 'avg_query_length': 231.78365384615384}
+2026-01-10 10:40:11,864 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/clapnq_questions_input.jsonl
+2026-01-10 10:40:11,866 - __main__ - INFO - Loaded 208 tasks from MTRAGEval input
+2026-01-10 10:40:11,867 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:11,867 - __main__ - INFO - Sample MTRAGEval Input (clapnq - questions):
+2026-01-10 10:40:11,867 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:11,867 - __main__ - INFO - {
+  "conversation_id": "dd6b6ffd177f2b311abe676261279d2f",
+  "task_id": "dd6b6ffd177f2b311abe676261279d2f<::>2",
+  "Collection": "mt-rag-clapnq-elser-512-100-20240503",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "where do the arizona cardinals play this week"
+    },
+    {
+      "speaker": "user",
+      "text": "Do the Arizona Cardinals play outside the US?"
+    }
+  ]
+}
+2026-01-10 10:40:11,867 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:11,867 - __main__ - INFO - Retrieving top-10 documents for 208 queries...
+2026-01-10 10:40:11,867 - __main__ - INFO - Encoding 208 queries...
+2026-01-10 10:40:11,867 - __main__ - INFO - Encoding 208 texts...
+2026-01-10 10:40:20,816 - __main__ - INFO - Encoded 208 texts. Shape: (208, 1024)
+2026-01-10 10:40:23,127 - __main__ - INFO - Retrieved results for 208 queries
+2026-01-10 10:40:23,128 - __main__ - INFO - Retrieval stats: {'total_queries': 208, 'avg_results_per_query': 10.0}
+2026-01-10 10:40:23,128 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/questions_results.tsv
+2026-01-10 10:40:23,128 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/questions_results.tsv
+2026-01-10 10:40:23,129 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/questions_results.tsv
+2026-01-10 10:40:23,129 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/questions_results_submission.jsonl
+2026-01-10 10:40:23,129 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/questions_results_submission.jsonl
+2026-01-10 10:40:23,129 - __main__ - INFO -   Input data contains 208 tasks
+2026-01-10 10:40:23,129 - __main__ - INFO -   Results contain 208 queries
+2026-01-10 10:40:23,145 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/questions_results_submission.jsonl
+2026-01-10 10:40:23,145 - __main__ - INFO - Matched: 208 queries
+2026-01-10 10:40:23,145 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:40:23,145 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/clapnq/qrels/dev.tsv
+2026-01-10 10:40:23,145 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/clapnq/qrels/dev.tsv
+2026-01-10 10:40:23,145 - __main__ - INFO - Loaded qrels for 208 queries
+2026-01-10 10:40:23,145 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:40:23,155 - __main__ - INFO - Evaluation complete. Processed 208 queries
+2026-01-10 10:40:23,155 - __main__ - INFO - 
+==================================================
+2026-01-10 10:40:23,155 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:40:23,155 - __main__ - INFO - ==================================================
+2026-01-10 10:40:23,155 - __main__ - INFO - recall@1       : 0.0748
+2026-01-10 10:40:23,155 - __main__ - INFO - recall@3       : 0.2032
+2026-01-10 10:40:23,155 - __main__ - INFO - recall@5       : 0.2739
+2026-01-10 10:40:23,155 - __main__ - INFO - recall@10      : 0.3666
+2026-01-10 10:40:23,155 - __main__ - INFO - ndcg@1         : 0.2019
+2026-01-10 10:40:23,155 - __main__ - INFO - ndcg@3         : 0.2144
+2026-01-10 10:40:23,155 - __main__ - INFO - ndcg@5         : 0.2415
+2026-01-10 10:40:23,155 - __main__ - INFO - ndcg@10        : 0.2811
+2026-01-10 10:40:23,155 - __main__ - INFO - mrr            : 0.3073
+2026-01-10 10:40:23,155 - __main__ - INFO - map            : 0.2114
+2026-01-10 10:40:23,155 - __main__ - INFO - ==================================================
+
+2026-01-10 10:40:23,155 - __main__ - INFO - Pipeline completed for clapnq - questions
+2026-01-10 10:40:23,155 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:23,156 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:23,156 - __main__ - INFO - Running retrieval pipeline for clapnq - rewrite
+2026-01-10 10:40:23,156 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:23,156 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-10 10:40:23,156 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-10 10:40:24,159 - __main__ - INFO - Loaded 183408 documents from corpus
+2026-01-10 10:40:24,186 - __main__ - INFO - Corpus stats: {'total_documents': 183408, 'total_characters': 117369541, 'avg_document_length': 639.9368675303149}
+2026-01-10 10:40:24,186 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/clapnq
+2026-01-10 10:40:24,186 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/clapnq
+2026-01-10 10:40:24,635 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/clapnq/faiss.index
+2026-01-10 10:40:24,649 - __main__ - INFO - Loaded 183408 document IDs
+2026-01-10 10:40:24,650 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 183408, 'num_doc_ids': 183408}
+2026-01-10 10:40:24,689 - __main__ - INFO - Loading queries from subtask_A/input_data/clapnq_rewrite_input.jsonl
+2026-01-10 10:40:24,689 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/clapnq_rewrite_input.jsonl
+2026-01-10 10:40:24,690 - __main__ - INFO - Loaded 208 queries from MTRAGEval input
+2026-01-10 10:40:24,690 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:24,690 - __main__ - INFO - Sample query of rewrite: ([Query(query_id='dd6b6ffd177f2b311abe676261279d2f<::>2', text='Where do the Arizona Cardinals play, regardless of location, this week?'), Query(query_id='dd6b6ffd177f2b311abe676261279d2f<::>3', text='Are the Arizona Cardinals and the Chicago Cardinals the same team?')]
+2026-01-10 10:40:24,690 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:24,690 - __main__ - INFO - Query stats: {'total_queries': 208, 'total_characters': 11572, 'avg_query_length': 55.63461538461539}
+2026-01-10 10:40:24,690 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/clapnq_rewrite_input.jsonl
+2026-01-10 10:40:24,692 - __main__ - INFO - Loaded 208 tasks from MTRAGEval input
+2026-01-10 10:40:24,693 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:24,693 - __main__ - INFO - Sample MTRAGEval Input (clapnq - rewrite):
+2026-01-10 10:40:24,693 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:24,693 - __main__ - INFO - {
+  "conversation_id": "dd6b6ffd177f2b311abe676261279d2f",
+  "task_id": "dd6b6ffd177f2b311abe676261279d2f<::>2",
+  "Collection": "mt-rag-clapnq-elser-512-100-20240503",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "Where do the Arizona Cardinals play, regardless of location, this week?"
+    }
+  ]
+}
+2026-01-10 10:40:24,693 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:24,693 - __main__ - INFO - Retrieving top-10 documents for 208 queries...
+2026-01-10 10:40:24,693 - __main__ - INFO - Encoding 208 queries...
+2026-01-10 10:40:24,693 - __main__ - INFO - Encoding 208 texts...
+2026-01-10 10:40:27,178 - __main__ - INFO - Encoded 208 texts. Shape: (208, 1024)
+2026-01-10 10:40:29,465 - __main__ - INFO - Retrieved results for 208 queries
+2026-01-10 10:40:29,465 - __main__ - INFO - Retrieval stats: {'total_queries': 208, 'avg_results_per_query': 10.0}
+2026-01-10 10:40:29,465 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/rewrite_results.tsv
+2026-01-10 10:40:29,465 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/rewrite_results.tsv
+2026-01-10 10:40:29,466 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/rewrite_results.tsv
+2026-01-10 10:40:29,466 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/rewrite_results_submission.jsonl
+2026-01-10 10:40:29,466 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/rewrite_results_submission.jsonl
+2026-01-10 10:40:29,466 - __main__ - INFO -   Input data contains 208 tasks
+2026-01-10 10:40:29,466 - __main__ - INFO -   Results contain 208 queries
+2026-01-10 10:40:29,485 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/rewrite_results_submission.jsonl
+2026-01-10 10:40:29,485 - __main__ - INFO - Matched: 208 queries
+2026-01-10 10:40:29,485 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:40:29,485 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/clapnq/qrels/dev.tsv
+2026-01-10 10:40:29,485 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/clapnq/qrels/dev.tsv
+2026-01-10 10:40:29,486 - __main__ - INFO - Loaded qrels for 208 queries
+2026-01-10 10:40:29,486 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:40:29,495 - __main__ - INFO - Evaluation complete. Processed 208 queries
+2026-01-10 10:40:29,495 - __main__ - INFO - 
+==================================================
+2026-01-10 10:40:29,495 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:40:29,495 - __main__ - INFO - ==================================================
+2026-01-10 10:40:29,495 - __main__ - INFO - recall@1       : 0.1777
+2026-01-10 10:40:29,495 - __main__ - INFO - recall@3       : 0.3995
+2026-01-10 10:40:29,495 - __main__ - INFO - recall@5       : 0.4995
+2026-01-10 10:40:29,495 - __main__ - INFO - recall@10      : 0.6188
+2026-01-10 10:40:29,495 - __main__ - INFO - ndcg@1         : 0.4615
+2026-01-10 10:40:29,495 - __main__ - INFO - ndcg@3         : 0.4295
+2026-01-10 10:40:29,496 - __main__ - INFO - ndcg@5         : 0.4622
+2026-01-10 10:40:29,496 - __main__ - INFO - ndcg@10        : 0.5132
+2026-01-10 10:40:29,496 - __main__ - INFO - mrr            : 0.5781
+2026-01-10 10:40:29,496 - __main__ - INFO - map            : 0.4116
+2026-01-10 10:40:29,496 - __main__ - INFO - ==================================================
+
+2026-01-10 10:40:29,496 - __main__ - INFO - Pipeline completed for clapnq - rewrite
+2026-01-10 10:40:29,496 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:29,496 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:29,496 - __main__ - INFO - Running retrieval pipeline for clapnq - lastturn
+2026-01-10 10:40:29,496 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:29,496 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-10 10:40:29,496 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-10 10:40:30,500 - __main__ - INFO - Loaded 183408 documents from corpus
+2026-01-10 10:40:30,526 - __main__ - INFO - Corpus stats: {'total_documents': 183408, 'total_characters': 117369541, 'avg_document_length': 639.9368675303149}
+2026-01-10 10:40:30,527 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/clapnq
+2026-01-10 10:40:30,527 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/clapnq
+2026-01-10 10:40:30,777 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/clapnq/faiss.index
+2026-01-10 10:40:30,792 - __main__ - INFO - Loaded 183408 document IDs
+2026-01-10 10:40:30,792 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 183408, 'num_doc_ids': 183408}
+2026-01-10 10:40:30,831 - __main__ - INFO - Loading queries from subtask_A/input_data/clapnq_lastturn_input.jsonl
+2026-01-10 10:40:30,831 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/clapnq_lastturn_input.jsonl
+2026-01-10 10:40:30,832 - __main__ - INFO - Loaded 208 queries from MTRAGEval input
+2026-01-10 10:40:30,832 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:30,832 - __main__ - INFO - Sample query of lastturn: ([Query(query_id='dd6b6ffd177f2b311abe676261279d2f<::>2', text='Do the Arizona Cardinals play outside the US?'), Query(query_id='dd6b6ffd177f2b311abe676261279d2f<::>3', text='Are the Arizona Cardinals and the Chicago Cardinals the same team?')]
+2026-01-10 10:40:30,832 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:30,832 - __main__ - INFO - Query stats: {'total_queries': 208, 'total_characters': 10616, 'avg_query_length': 51.03846153846154}
+2026-01-10 10:40:30,832 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/clapnq_lastturn_input.jsonl
+2026-01-10 10:40:30,834 - __main__ - INFO - Loaded 208 tasks from MTRAGEval input
+2026-01-10 10:40:30,834 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:30,834 - __main__ - INFO - Sample MTRAGEval Input (clapnq - lastturn):
+2026-01-10 10:40:30,835 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:30,835 - __main__ - INFO - {
+  "conversation_id": "dd6b6ffd177f2b311abe676261279d2f",
+  "task_id": "dd6b6ffd177f2b311abe676261279d2f<::>2",
+  "Collection": "mt-rag-clapnq-elser-512-100-20240503",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "Do the Arizona Cardinals play outside the US?"
+    }
+  ]
+}
+2026-01-10 10:40:30,835 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:30,835 - __main__ - INFO - Retrieving top-10 documents for 208 queries...
+2026-01-10 10:40:30,835 - __main__ - INFO - Encoding 208 queries...
+2026-01-10 10:40:30,835 - __main__ - INFO - Encoding 208 texts...
+2026-01-10 10:40:33,248 - __main__ - INFO - Encoded 208 texts. Shape: (208, 1024)
+2026-01-10 10:40:35,543 - __main__ - INFO - Retrieved results for 208 queries
+2026-01-10 10:40:35,543 - __main__ - INFO - Retrieval stats: {'total_queries': 208, 'avg_results_per_query': 10.0}
+2026-01-10 10:40:35,543 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/lastturn_results.tsv
+2026-01-10 10:40:35,543 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/lastturn_results.tsv
+2026-01-10 10:40:35,545 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/lastturn_results.tsv
+2026-01-10 10:40:35,545 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/lastturn_results_submission.jsonl
+2026-01-10 10:40:35,545 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/lastturn_results_submission.jsonl
+2026-01-10 10:40:35,545 - __main__ - INFO -   Input data contains 208 tasks
+2026-01-10 10:40:35,545 - __main__ - INFO -   Results contain 208 queries
+2026-01-10 10:40:35,563 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/clapnq/lastturn_results_submission.jsonl
+2026-01-10 10:40:35,563 - __main__ - INFO - Matched: 208 queries
+2026-01-10 10:40:35,563 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:40:35,563 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/clapnq/qrels/dev.tsv
+2026-01-10 10:40:35,563 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/clapnq/qrels/dev.tsv
+2026-01-10 10:40:35,564 - __main__ - INFO - Loaded qrels for 208 queries
+2026-01-10 10:40:35,564 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:40:35,573 - __main__ - INFO - Evaluation complete. Processed 208 queries
+2026-01-10 10:40:35,573 - __main__ - INFO - 
+==================================================
+2026-01-10 10:40:35,573 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:40:35,573 - __main__ - INFO - ==================================================
+2026-01-10 10:40:35,573 - __main__ - INFO - recall@1       : 0.1577
+2026-01-10 10:40:35,573 - __main__ - INFO - recall@3       : 0.3466
+2026-01-10 10:40:35,573 - __main__ - INFO - recall@5       : 0.4265
+2026-01-10 10:40:35,573 - __main__ - INFO - recall@10      : 0.5231
+2026-01-10 10:40:35,573 - __main__ - INFO - ndcg@1         : 0.3990
+2026-01-10 10:40:35,573 - __main__ - INFO - ndcg@3         : 0.3777
+2026-01-10 10:40:35,573 - __main__ - INFO - ndcg@5         : 0.4012
+2026-01-10 10:40:35,573 - __main__ - INFO - ndcg@10        : 0.4420
+2026-01-10 10:40:35,573 - __main__ - INFO - mrr            : 0.5057
+2026-01-10 10:40:35,573 - __main__ - INFO - map            : 0.3560
+2026-01-10 10:40:35,574 - __main__ - INFO - ==================================================
+
+2026-01-10 10:40:35,574 - __main__ - INFO - Pipeline completed for clapnq - lastturn
+2026-01-10 10:40:35,574 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:35,574 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:35,574 - __main__ - INFO - Running retrieval pipeline for cloud - questions
+2026-01-10 10:40:35,574 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:35,574 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-10 10:40:35,574 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-10 10:40:36,086 - __main__ - INFO - Loaded 72442 documents from corpus
+2026-01-10 10:40:36,095 - __main__ - INFO - Corpus stats: {'total_documents': 72442, 'total_characters': 109636956, 'avg_document_length': 1513.4446315673229}
+2026-01-10 10:40:36,096 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/cloud
+2026-01-10 10:40:36,096 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/cloud
+2026-01-10 10:40:36,273 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/cloud/faiss.index
+2026-01-10 10:40:36,280 - __main__ - INFO - Loaded 72442 document IDs
+2026-01-10 10:40:36,281 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 72442, 'num_doc_ids': 72442}
+2026-01-10 10:40:36,319 - __main__ - INFO - Loading queries from subtask_A/input_data/cloud_questions_input.jsonl
+2026-01-10 10:40:36,320 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/cloud_questions_input.jsonl
+2026-01-10 10:40:36,321 - __main__ - INFO - Loaded 188 queries from MTRAGEval input
+2026-01-10 10:40:36,321 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:36,321 - __main__ - INFO - Sample query of questions: ([Query(query_id='d5b1e735a040853ed361a3dfde1b8ef0<::>1', text='does IBM offer document databases?'), Query(query_id='d5b1e735a040853ed361a3dfde1b8ef0<::>2', text='does IBM offer document databases?\nSo it can store any random JSON object or I need to specify fields in advances?')]
+2026-01-10 10:40:36,321 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:36,322 - __main__ - INFO - Query stats: {'total_queries': 188, 'total_characters': 39952, 'avg_query_length': 212.51063829787233}
+2026-01-10 10:40:36,322 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/cloud_questions_input.jsonl
+2026-01-10 10:40:36,323 - __main__ - INFO - Loaded 188 tasks from MTRAGEval input
+2026-01-10 10:40:36,323 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:36,323 - __main__ - INFO - Sample MTRAGEval Input (cloud - questions):
+2026-01-10 10:40:36,323 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:36,323 - __main__ - INFO - {
+  "conversation_id": "d5b1e735a040853ed361a3dfde1b8ef0",
+  "task_id": "d5b1e735a040853ed361a3dfde1b8ef0<::>1",
+  "Collection": "mt-rag-ibmcloud-elser-512-100-20240502",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "does IBM offer document databases?"
+    }
+  ]
+}
+2026-01-10 10:40:36,323 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:36,323 - __main__ - INFO - Retrieving top-10 documents for 188 queries...
+2026-01-10 10:40:36,323 - __main__ - INFO - Encoding 188 queries...
+2026-01-10 10:40:36,323 - __main__ - INFO - Encoding 188 texts...
+2026-01-10 10:40:43,591 - __main__ - INFO - Encoded 188 texts. Shape: (188, 1024)
+2026-01-10 10:40:44,422 - __main__ - INFO - Retrieved results for 188 queries
+2026-01-10 10:40:44,422 - __main__ - INFO - Retrieval stats: {'total_queries': 188, 'avg_results_per_query': 10.0}
+2026-01-10 10:40:44,422 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/questions_results.tsv
+2026-01-10 10:40:44,422 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/questions_results.tsv
+2026-01-10 10:40:44,423 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/questions_results.tsv
+2026-01-10 10:40:44,423 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/questions_results_submission.jsonl
+2026-01-10 10:40:44,423 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/questions_results_submission.jsonl
+2026-01-10 10:40:44,423 - __main__ - INFO -   Input data contains 188 tasks
+2026-01-10 10:40:44,423 - __main__ - INFO -   Results contain 188 queries
+2026-01-10 10:40:44,452 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/questions_results_submission.jsonl
+2026-01-10 10:40:44,452 - __main__ - INFO - Matched: 188 queries
+2026-01-10 10:40:44,452 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:40:44,452 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/cloud/qrels/dev.tsv
+2026-01-10 10:40:44,452 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/cloud/qrels/dev.tsv
+2026-01-10 10:40:44,453 - __main__ - INFO - Loaded qrels for 188 queries
+2026-01-10 10:40:44,453 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:40:44,461 - __main__ - INFO - Evaluation complete. Processed 188 queries
+2026-01-10 10:40:44,461 - __main__ - INFO - 
+==================================================
+2026-01-10 10:40:44,461 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:40:44,461 - __main__ - INFO - ==================================================
+2026-01-10 10:40:44,461 - __main__ - INFO - recall@1       : 0.0529
+2026-01-10 10:40:44,461 - __main__ - INFO - recall@3       : 0.1315
+2026-01-10 10:40:44,461 - __main__ - INFO - recall@5       : 0.2003
+2026-01-10 10:40:44,461 - __main__ - INFO - recall@10      : 0.2782
+2026-01-10 10:40:44,461 - __main__ - INFO - ndcg@1         : 0.1277
+2026-01-10 10:40:44,461 - __main__ - INFO - ndcg@3         : 0.1332
+2026-01-10 10:40:44,461 - __main__ - INFO - ndcg@5         : 0.1627
+2026-01-10 10:40:44,461 - __main__ - INFO - ndcg@10        : 0.1938
+2026-01-10 10:40:44,461 - __main__ - INFO - mrr            : 0.2107
+2026-01-10 10:40:44,461 - __main__ - INFO - map            : 0.1354
+2026-01-10 10:40:44,461 - __main__ - INFO - ==================================================
+
+2026-01-10 10:40:44,461 - __main__ - INFO - Pipeline completed for cloud - questions
+2026-01-10 10:40:44,461 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:44,462 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:44,462 - __main__ - INFO - Running retrieval pipeline for cloud - rewrite
+2026-01-10 10:40:44,462 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:44,462 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-10 10:40:44,462 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-10 10:40:44,972 - __main__ - INFO - Loaded 72442 documents from corpus
+2026-01-10 10:40:44,982 - __main__ - INFO - Corpus stats: {'total_documents': 72442, 'total_characters': 109636956, 'avg_document_length': 1513.4446315673229}
+2026-01-10 10:40:44,982 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/cloud
+2026-01-10 10:40:44,982 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/cloud
+2026-01-10 10:40:45,081 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/cloud/faiss.index
+2026-01-10 10:40:45,087 - __main__ - INFO - Loaded 72442 document IDs
+2026-01-10 10:40:45,087 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 72442, 'num_doc_ids': 72442}
+2026-01-10 10:40:45,104 - __main__ - INFO - Loading queries from subtask_A/input_data/cloud_rewrite_input.jsonl
+2026-01-10 10:40:45,105 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/cloud_rewrite_input.jsonl
+2026-01-10 10:40:45,107 - __main__ - INFO - Loaded 188 queries from MTRAGEval input
+2026-01-10 10:40:45,107 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:45,107 - __main__ - INFO - Sample query of rewrite: ([Query(query_id='d5b1e735a040853ed361a3dfde1b8ef0<::>1', text='does IBM offer document databases?'), Query(query_id='d5b1e735a040853ed361a3dfde1b8ef0<::>2', text='Can IBM Cloudant store any random JSON object without specifying fields in advance?')]
+2026-01-10 10:40:45,107 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:45,107 - __main__ - INFO - Query stats: {'total_queries': 188, 'total_characters': 10478, 'avg_query_length': 55.734042553191486}
+2026-01-10 10:40:45,107 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/cloud_rewrite_input.jsonl
+2026-01-10 10:40:45,107 - __main__ - INFO - Loaded 188 tasks from MTRAGEval input
+2026-01-10 10:40:45,107 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:45,107 - __main__ - INFO - Sample MTRAGEval Input (cloud - rewrite):
+2026-01-10 10:40:45,107 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:45,107 - __main__ - INFO - {
+  "conversation_id": "d5b1e735a040853ed361a3dfde1b8ef0",
+  "task_id": "d5b1e735a040853ed361a3dfde1b8ef0<::>1",
+  "Collection": "mt-rag-ibmcloud-elser-512-100-20240502",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "does IBM offer document databases?"
+    }
+  ]
+}
+2026-01-10 10:40:45,107 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:45,108 - __main__ - INFO - Retrieving top-10 documents for 188 queries...
+2026-01-10 10:40:45,108 - __main__ - INFO - Encoding 188 queries...
+2026-01-10 10:40:45,108 - __main__ - INFO - Encoding 188 texts...
+2026-01-10 10:40:47,540 - __main__ - INFO - Encoded 188 texts. Shape: (188, 1024)
+2026-01-10 10:40:48,384 - __main__ - INFO - Retrieved results for 188 queries
+2026-01-10 10:40:48,384 - __main__ - INFO - Retrieval stats: {'total_queries': 188, 'avg_results_per_query': 10.0}
+2026-01-10 10:40:48,384 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/rewrite_results.tsv
+2026-01-10 10:40:48,384 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/rewrite_results.tsv
+2026-01-10 10:40:48,385 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/rewrite_results.tsv
+2026-01-10 10:40:48,385 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/rewrite_results_submission.jsonl
+2026-01-10 10:40:48,385 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/rewrite_results_submission.jsonl
+2026-01-10 10:40:48,385 - __main__ - INFO -   Input data contains 188 tasks
+2026-01-10 10:40:48,385 - __main__ - INFO -   Results contain 188 queries
+2026-01-10 10:40:48,416 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/rewrite_results_submission.jsonl
+2026-01-10 10:40:48,416 - __main__ - INFO - Matched: 188 queries
+2026-01-10 10:40:48,416 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:40:48,416 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/cloud/qrels/dev.tsv
+2026-01-10 10:40:48,416 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/cloud/qrels/dev.tsv
+2026-01-10 10:40:48,417 - __main__ - INFO - Loaded qrels for 188 queries
+2026-01-10 10:40:48,417 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:40:48,425 - __main__ - INFO - Evaluation complete. Processed 188 queries
+2026-01-10 10:40:48,425 - __main__ - INFO - 
+==================================================
+2026-01-10 10:40:48,425 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:40:48,425 - __main__ - INFO - ==================================================
+2026-01-10 10:40:48,425 - __main__ - INFO - recall@1       : 0.1528
+2026-01-10 10:40:48,425 - __main__ - INFO - recall@3       : 0.2929
+2026-01-10 10:40:48,425 - __main__ - INFO - recall@5       : 0.3633
+2026-01-10 10:40:48,425 - __main__ - INFO - recall@10      : 0.4742
+2026-01-10 10:40:48,425 - __main__ - INFO - ndcg@1         : 0.3138
+2026-01-10 10:40:48,425 - __main__ - INFO - ndcg@3         : 0.3001
+2026-01-10 10:40:48,425 - __main__ - INFO - ndcg@5         : 0.3283
+2026-01-10 10:40:48,425 - __main__ - INFO - ndcg@10        : 0.3765
+2026-01-10 10:40:48,425 - __main__ - INFO - mrr            : 0.4208
+2026-01-10 10:40:48,425 - __main__ - INFO - map            : 0.2922
+2026-01-10 10:40:48,425 - __main__ - INFO - ==================================================
+
+2026-01-10 10:40:48,425 - __main__ - INFO - Pipeline completed for cloud - rewrite
+2026-01-10 10:40:48,425 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:48,426 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:48,426 - __main__ - INFO - Running retrieval pipeline for cloud - lastturn
+2026-01-10 10:40:48,426 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:48,426 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-10 10:40:48,426 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-10 10:40:49,096 - __main__ - INFO - Loaded 72442 documents from corpus
+2026-01-10 10:40:49,106 - __main__ - INFO - Corpus stats: {'total_documents': 72442, 'total_characters': 109636956, 'avg_document_length': 1513.4446315673229}
+2026-01-10 10:40:49,106 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/cloud
+2026-01-10 10:40:49,106 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/cloud
+2026-01-10 10:40:49,194 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/cloud/faiss.index
+2026-01-10 10:40:49,200 - __main__ - INFO - Loaded 72442 document IDs
+2026-01-10 10:40:49,201 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 72442, 'num_doc_ids': 72442}
+2026-01-10 10:40:49,219 - __main__ - INFO - Loading queries from subtask_A/input_data/cloud_lastturn_input.jsonl
+2026-01-10 10:40:49,221 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/cloud_lastturn_input.jsonl
+2026-01-10 10:40:49,221 - __main__ - INFO - Loaded 188 queries from MTRAGEval input
+2026-01-10 10:40:49,221 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:49,222 - __main__ - INFO - Sample query of lastturn: ([Query(query_id='d5b1e735a040853ed361a3dfde1b8ef0<::>1', text='does IBM offer document databases?'), Query(query_id='d5b1e735a040853ed361a3dfde1b8ef0<::>2', text='So it can store any random JSON object or I need to specify fields in advances?')]
+2026-01-10 10:40:49,222 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:49,222 - __main__ - INFO - Query stats: {'total_queries': 188, 'total_characters': 8434, 'avg_query_length': 44.861702127659576}
+2026-01-10 10:40:49,222 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/cloud_lastturn_input.jsonl
+2026-01-10 10:40:49,223 - __main__ - INFO - Loaded 188 tasks from MTRAGEval input
+2026-01-10 10:40:49,223 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:49,223 - __main__ - INFO - Sample MTRAGEval Input (cloud - lastturn):
+2026-01-10 10:40:49,223 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:49,223 - __main__ - INFO - {
+  "conversation_id": "d5b1e735a040853ed361a3dfde1b8ef0",
+  "task_id": "d5b1e735a040853ed361a3dfde1b8ef0<::>1",
+  "Collection": "mt-rag-ibmcloud-elser-512-100-20240502",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "does IBM offer document databases?"
+    }
+  ]
+}
+2026-01-10 10:40:49,223 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:49,223 - __main__ - INFO - Retrieving top-10 documents for 188 queries...
+2026-01-10 10:40:49,223 - __main__ - INFO - Encoding 188 queries...
+2026-01-10 10:40:49,223 - __main__ - INFO - Encoding 188 texts...
+2026-01-10 10:40:51,491 - __main__ - INFO - Encoded 188 texts. Shape: (188, 1024)
+2026-01-10 10:40:52,326 - __main__ - INFO - Retrieved results for 188 queries
+2026-01-10 10:40:52,326 - __main__ - INFO - Retrieval stats: {'total_queries': 188, 'avg_results_per_query': 10.0}
+2026-01-10 10:40:52,326 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/lastturn_results.tsv
+2026-01-10 10:40:52,326 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/lastturn_results.tsv
+2026-01-10 10:40:52,327 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/lastturn_results.tsv
+2026-01-10 10:40:52,327 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/lastturn_results_submission.jsonl
+2026-01-10 10:40:52,327 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/lastturn_results_submission.jsonl
+2026-01-10 10:40:52,328 - __main__ - INFO -   Input data contains 188 tasks
+2026-01-10 10:40:52,328 - __main__ - INFO -   Results contain 188 queries
+2026-01-10 10:40:52,358 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/cloud/lastturn_results_submission.jsonl
+2026-01-10 10:40:52,358 - __main__ - INFO - Matched: 188 queries
+2026-01-10 10:40:52,358 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:40:52,358 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/cloud/qrels/dev.tsv
+2026-01-10 10:40:52,358 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/cloud/qrels/dev.tsv
+2026-01-10 10:40:52,359 - __main__ - INFO - Loaded qrels for 188 queries
+2026-01-10 10:40:52,359 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:40:52,367 - __main__ - INFO - Evaluation complete. Processed 188 queries
+2026-01-10 10:40:52,367 - __main__ - INFO - 
+==================================================
+2026-01-10 10:40:52,367 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:40:52,367 - __main__ - INFO - ==================================================
+2026-01-10 10:40:52,367 - __main__ - INFO - recall@1       : 0.1588
+2026-01-10 10:40:52,367 - __main__ - INFO - recall@3       : 0.3060
+2026-01-10 10:40:52,367 - __main__ - INFO - recall@5       : 0.3627
+2026-01-10 10:40:52,367 - __main__ - INFO - recall@10      : 0.4417
+2026-01-10 10:40:52,367 - __main__ - INFO - ndcg@1         : 0.3032
+2026-01-10 10:40:52,367 - __main__ - INFO - ndcg@3         : 0.3085
+2026-01-10 10:40:52,367 - __main__ - INFO - ndcg@5         : 0.3315
+2026-01-10 10:40:52,367 - __main__ - INFO - ndcg@10        : 0.3672
+2026-01-10 10:40:52,367 - __main__ - INFO - mrr            : 0.4197
+2026-01-10 10:40:52,367 - __main__ - INFO - map            : 0.2907
+2026-01-10 10:40:52,367 - __main__ - INFO - ==================================================
+
+2026-01-10 10:40:52,367 - __main__ - INFO - Pipeline completed for cloud - lastturn
+2026-01-10 10:40:52,367 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:52,368 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:52,368 - __main__ - INFO - Running retrieval pipeline for fiqa - questions
+2026-01-10 10:40:52,368 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:52,368 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-10 10:40:52,368 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-10 10:40:52,604 - __main__ - INFO - Loaded 61022 documents from corpus
+2026-01-10 10:40:52,612 - __main__ - INFO - Corpus stats: {'total_documents': 61022, 'total_characters': 45868331, 'avg_document_length': 751.6687588082987}
+2026-01-10 10:40:52,612 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/fiqa
+2026-01-10 10:40:52,612 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/fiqa
+2026-01-10 10:40:52,688 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/fiqa/faiss.index
+2026-01-10 10:40:52,693 - __main__ - INFO - Loaded 61022 document IDs
+2026-01-10 10:40:52,693 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 61022, 'num_doc_ids': 61022}
+2026-01-10 10:40:52,712 - __main__ - INFO - Loading queries from subtask_A/input_data/fiqa_questions_input.jsonl
+2026-01-10 10:40:52,712 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/fiqa_questions_input.jsonl
+2026-01-10 10:40:52,718 - __main__ - INFO - Loaded 180 queries from MTRAGEval input
+2026-01-10 10:40:52,719 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:52,719 - __main__ - INFO - Sample query of questions: ([Query(query_id='e9dd465e8dd63a80dda8f3ce9cba6848<::>1', text="What's the difference between Market Cap and NAV?"), Query(query_id='e9dd465e8dd63a80dda8f3ce9cba6848<::>2', text="What's the difference between Market Cap and NAV?\nWhich is more important?")]
+2026-01-10 10:40:52,719 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:52,719 - __main__ - INFO - Query stats: {'total_queries': 180, 'total_characters': 38631, 'avg_query_length': 214.61666666666667}
+2026-01-10 10:40:52,719 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/fiqa_questions_input.jsonl
+2026-01-10 10:40:52,720 - __main__ - INFO - Loaded 180 tasks from MTRAGEval input
+2026-01-10 10:40:52,720 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:40:52,720 - __main__ - INFO - Sample MTRAGEval Input (fiqa - questions):
+2026-01-10 10:40:52,720 - __main__ - INFO - ======================================================================
+2026-01-10 10:40:52,720 - __main__ - INFO - {
+  "conversation_id": "e9dd465e8dd63a80dda8f3ce9cba6848",
+  "task_id": "e9dd465e8dd63a80dda8f3ce9cba6848<::>1",
+  "Collection": "mt-rag-fiqa-beir-elser-512-100-20240501",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "What's the difference between Market Cap and NAV?"
+    }
+  ]
+}
+2026-01-10 10:40:52,720 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:40:52,720 - __main__ - INFO - Retrieving top-10 documents for 180 queries...
+2026-01-10 10:40:52,720 - __main__ - INFO - Encoding 180 queries...
+2026-01-10 10:40:52,720 - __main__ - INFO - Encoding 180 texts...
+2026-01-10 10:40:59,754 - __main__ - INFO - Encoded 180 texts. Shape: (180, 1024)
+2026-01-10 10:41:00,416 - __main__ - INFO - Retrieved results for 180 queries
+2026-01-10 10:41:00,416 - __main__ - INFO - Retrieval stats: {'total_queries': 180, 'avg_results_per_query': 10.0}
+2026-01-10 10:41:00,416 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/questions_results.tsv
+2026-01-10 10:41:00,416 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/questions_results.tsv
+2026-01-10 10:41:00,417 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/questions_results.tsv
+2026-01-10 10:41:00,417 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/questions_results_submission.jsonl
+2026-01-10 10:41:00,417 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/questions_results_submission.jsonl
+2026-01-10 10:41:00,417 - __main__ - INFO -   Input data contains 180 tasks
+2026-01-10 10:41:00,417 - __main__ - INFO -   Results contain 180 queries
+2026-01-10 10:41:00,438 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/questions_results_submission.jsonl
+2026-01-10 10:41:00,438 - __main__ - INFO - Matched: 180 queries
+2026-01-10 10:41:00,438 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:41:00,438 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/fiqa/qrels/dev.tsv
+2026-01-10 10:41:00,438 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/fiqa/qrels/dev.tsv
+2026-01-10 10:41:00,438 - __main__ - INFO - Loaded qrels for 180 queries
+2026-01-10 10:41:00,438 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:41:00,447 - __main__ - INFO - Evaluation complete. Processed 180 queries
+2026-01-10 10:41:00,447 - __main__ - INFO - 
+==================================================
+2026-01-10 10:41:00,447 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:41:00,447 - __main__ - INFO - ==================================================
+2026-01-10 10:41:00,447 - __main__ - INFO - recall@1       : 0.0883
+2026-01-10 10:41:00,447 - __main__ - INFO - recall@3       : 0.1378
+2026-01-10 10:41:00,447 - __main__ - INFO - recall@5       : 0.1835
+2026-01-10 10:41:00,447 - __main__ - INFO - recall@10      : 0.2418
+2026-01-10 10:41:00,447 - __main__ - INFO - ndcg@1         : 0.1889
+2026-01-10 10:41:00,447 - __main__ - INFO - ndcg@3         : 0.1506
+2026-01-10 10:41:00,447 - __main__ - INFO - ndcg@5         : 0.1732
+2026-01-10 10:41:00,447 - __main__ - INFO - ndcg@10        : 0.1981
+2026-01-10 10:41:00,447 - __main__ - INFO - mrr            : 0.2348
+2026-01-10 10:41:00,447 - __main__ - INFO - map            : 0.1526
+2026-01-10 10:41:00,447 - __main__ - INFO - ==================================================
+
+2026-01-10 10:41:00,447 - __main__ - INFO - Pipeline completed for fiqa - questions
+2026-01-10 10:41:00,447 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:00,447 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:00,447 - __main__ - INFO - Running retrieval pipeline for fiqa - rewrite
+2026-01-10 10:41:00,447 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:00,448 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-10 10:41:00,448 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-10 10:41:00,841 - __main__ - INFO - Loaded 61022 documents from corpus
+2026-01-10 10:41:00,848 - __main__ - INFO - Corpus stats: {'total_documents': 61022, 'total_characters': 45868331, 'avg_document_length': 751.6687588082987}
+2026-01-10 10:41:00,848 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/fiqa
+2026-01-10 10:41:00,848 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/fiqa
+2026-01-10 10:41:00,924 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/fiqa/faiss.index
+2026-01-10 10:41:00,929 - __main__ - INFO - Loaded 61022 document IDs
+2026-01-10 10:41:00,930 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 61022, 'num_doc_ids': 61022}
+2026-01-10 10:41:00,944 - __main__ - INFO - Loading queries from subtask_A/input_data/fiqa_rewrite_input.jsonl
+2026-01-10 10:41:00,945 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/fiqa_rewrite_input.jsonl
+2026-01-10 10:41:00,948 - __main__ - INFO - Loaded 180 queries from MTRAGEval input
+2026-01-10 10:41:00,948 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:00,948 - __main__ - INFO - Sample query of rewrite: ([Query(query_id='e9dd465e8dd63a80dda8f3ce9cba6848<::>1', text="What's the difference between Market Cap and NAV?"), Query(query_id='e9dd465e8dd63a80dda8f3ce9cba6848<::>2', text='Which one is more important, Market Cap or NAV?')]
+2026-01-10 10:41:00,948 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:00,948 - __main__ - INFO - Query stats: {'total_queries': 180, 'total_characters': 10287, 'avg_query_length': 57.15}
+2026-01-10 10:41:00,948 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/fiqa_rewrite_input.jsonl
+2026-01-10 10:41:00,949 - __main__ - INFO - Loaded 180 tasks from MTRAGEval input
+2026-01-10 10:41:00,949 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:00,949 - __main__ - INFO - Sample MTRAGEval Input (fiqa - rewrite):
+2026-01-10 10:41:00,950 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:00,950 - __main__ - INFO - {
+  "conversation_id": "e9dd465e8dd63a80dda8f3ce9cba6848",
+  "task_id": "e9dd465e8dd63a80dda8f3ce9cba6848<::>1",
+  "Collection": "mt-rag-fiqa-beir-elser-512-100-20240501",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "What's the difference between Market Cap and NAV?"
+    }
+  ]
+}
+2026-01-10 10:41:00,950 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:00,950 - __main__ - INFO - Retrieving top-10 documents for 180 queries...
+2026-01-10 10:41:00,950 - __main__ - INFO - Encoding 180 queries...
+2026-01-10 10:41:00,950 - __main__ - INFO - Encoding 180 texts...
+2026-01-10 10:41:03,155 - __main__ - INFO - Encoded 180 texts. Shape: (180, 1024)
+2026-01-10 10:41:03,823 - __main__ - INFO - Retrieved results for 180 queries
+2026-01-10 10:41:03,823 - __main__ - INFO - Retrieval stats: {'total_queries': 180, 'avg_results_per_query': 10.0}
+2026-01-10 10:41:03,823 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/rewrite_results.tsv
+2026-01-10 10:41:03,823 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/rewrite_results.tsv
+2026-01-10 10:41:03,825 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/rewrite_results.tsv
+2026-01-10 10:41:03,825 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/rewrite_results_submission.jsonl
+2026-01-10 10:41:03,825 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/rewrite_results_submission.jsonl
+2026-01-10 10:41:03,825 - __main__ - INFO -   Input data contains 180 tasks
+2026-01-10 10:41:03,825 - __main__ - INFO -   Results contain 180 queries
+2026-01-10 10:41:03,846 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/rewrite_results_submission.jsonl
+2026-01-10 10:41:03,846 - __main__ - INFO - Matched: 180 queries
+2026-01-10 10:41:03,846 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:41:03,846 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/fiqa/qrels/dev.tsv
+2026-01-10 10:41:03,846 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/fiqa/qrels/dev.tsv
+2026-01-10 10:41:03,847 - __main__ - INFO - Loaded qrels for 180 queries
+2026-01-10 10:41:03,847 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:41:03,855 - __main__ - INFO - Evaluation complete. Processed 180 queries
+2026-01-10 10:41:03,855 - __main__ - INFO - 
+==================================================
+2026-01-10 10:41:03,855 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:41:03,855 - __main__ - INFO - ==================================================
+2026-01-10 10:41:03,855 - __main__ - INFO - recall@1       : 0.1392
+2026-01-10 10:41:03,855 - __main__ - INFO - recall@3       : 0.2683
+2026-01-10 10:41:03,855 - __main__ - INFO - recall@5       : 0.3225
+2026-01-10 10:41:03,855 - __main__ - INFO - recall@10      : 0.4437
+2026-01-10 10:41:03,855 - __main__ - INFO - ndcg@1         : 0.3222
+2026-01-10 10:41:03,855 - __main__ - INFO - ndcg@3         : 0.2900
+2026-01-10 10:41:03,855 - __main__ - INFO - ndcg@5         : 0.3096
+2026-01-10 10:41:03,855 - __main__ - INFO - ndcg@10        : 0.3600
+2026-01-10 10:41:03,855 - __main__ - INFO - mrr            : 0.4358
+2026-01-10 10:41:03,855 - __main__ - INFO - map            : 0.2687
+2026-01-10 10:41:03,855 - __main__ - INFO - ==================================================
+
+2026-01-10 10:41:03,855 - __main__ - INFO - Pipeline completed for fiqa - rewrite
+2026-01-10 10:41:03,855 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:03,855 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:03,855 - __main__ - INFO - Running retrieval pipeline for fiqa - lastturn
+2026-01-10 10:41:03,855 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:03,855 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-10 10:41:03,855 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-10 10:41:04,092 - __main__ - INFO - Loaded 61022 documents from corpus
+2026-01-10 10:41:04,100 - __main__ - INFO - Corpus stats: {'total_documents': 61022, 'total_characters': 45868331, 'avg_document_length': 751.6687588082987}
+2026-01-10 10:41:04,100 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/fiqa
+2026-01-10 10:41:04,100 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/fiqa
+2026-01-10 10:41:04,176 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/fiqa/faiss.index
+2026-01-10 10:41:04,180 - __main__ - INFO - Loaded 61022 document IDs
+2026-01-10 10:41:04,180 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 61022, 'num_doc_ids': 61022}
+2026-01-10 10:41:04,193 - __main__ - INFO - Loading queries from subtask_A/input_data/fiqa_lastturn_input.jsonl
+2026-01-10 10:41:04,194 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/fiqa_lastturn_input.jsonl
+2026-01-10 10:41:04,197 - __main__ - INFO - Loaded 180 queries from MTRAGEval input
+2026-01-10 10:41:04,197 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:04,197 - __main__ - INFO - Sample query of lastturn: ([Query(query_id='e9dd465e8dd63a80dda8f3ce9cba6848<::>1', text="What's the difference between Market Cap and NAV?"), Query(query_id='e9dd465e8dd63a80dda8f3ce9cba6848<::>2', text='Which is more important?')]
+2026-01-10 10:41:04,197 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:04,197 - __main__ - INFO - Query stats: {'total_queries': 180, 'total_characters': 8288, 'avg_query_length': 46.044444444444444}
+2026-01-10 10:41:04,197 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/fiqa_lastturn_input.jsonl
+2026-01-10 10:41:04,197 - __main__ - INFO - Loaded 180 tasks from MTRAGEval input
+2026-01-10 10:41:04,197 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:04,197 - __main__ - INFO - Sample MTRAGEval Input (fiqa - lastturn):
+2026-01-10 10:41:04,197 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:04,198 - __main__ - INFO - {
+  "conversation_id": "e9dd465e8dd63a80dda8f3ce9cba6848",
+  "task_id": "e9dd465e8dd63a80dda8f3ce9cba6848<::>1",
+  "Collection": "mt-rag-fiqa-beir-elser-512-100-20240501",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "What's the difference between Market Cap and NAV?"
+    }
+  ]
+}
+2026-01-10 10:41:04,198 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:04,198 - __main__ - INFO - Retrieving top-10 documents for 180 queries...
+2026-01-10 10:41:04,198 - __main__ - INFO - Encoding 180 queries...
+2026-01-10 10:41:04,198 - __main__ - INFO - Encoding 180 texts...
+2026-01-10 10:41:06,345 - __main__ - INFO - Encoded 180 texts. Shape: (180, 1024)
+2026-01-10 10:41:07,034 - __main__ - INFO - Retrieved results for 180 queries
+2026-01-10 10:41:07,034 - __main__ - INFO - Retrieval stats: {'total_queries': 180, 'avg_results_per_query': 10.0}
+2026-01-10 10:41:07,034 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/lastturn_results.tsv
+2026-01-10 10:41:07,034 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/lastturn_results.tsv
+2026-01-10 10:41:07,035 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/lastturn_results.tsv
+2026-01-10 10:41:07,035 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/lastturn_results_submission.jsonl
+2026-01-10 10:41:07,036 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/lastturn_results_submission.jsonl
+2026-01-10 10:41:07,036 - __main__ - INFO -   Input data contains 180 tasks
+2026-01-10 10:41:07,036 - __main__ - INFO -   Results contain 180 queries
+2026-01-10 10:41:07,055 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/fiqa/lastturn_results_submission.jsonl
+2026-01-10 10:41:07,055 - __main__ - INFO - Matched: 180 queries
+2026-01-10 10:41:07,055 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:41:07,055 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/fiqa/qrels/dev.tsv
+2026-01-10 10:41:07,055 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/fiqa/qrels/dev.tsv
+2026-01-10 10:41:07,055 - __main__ - INFO - Loaded qrels for 180 queries
+2026-01-10 10:41:07,055 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:41:07,063 - __main__ - INFO - Evaluation complete. Processed 180 queries
+2026-01-10 10:41:07,064 - __main__ - INFO - 
+==================================================
+2026-01-10 10:41:07,064 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:41:07,064 - __main__ - INFO - ==================================================
+2026-01-10 10:41:07,064 - __main__ - INFO - recall@1       : 0.1338
+2026-01-10 10:41:07,064 - __main__ - INFO - recall@3       : 0.2446
+2026-01-10 10:41:07,064 - __main__ - INFO - recall@5       : 0.3132
+2026-01-10 10:41:07,064 - __main__ - INFO - recall@10      : 0.3972
+2026-01-10 10:41:07,064 - __main__ - INFO - ndcg@1         : 0.3000
+2026-01-10 10:41:07,064 - __main__ - INFO - ndcg@3         : 0.2698
+2026-01-10 10:41:07,064 - __main__ - INFO - ndcg@5         : 0.2954
+2026-01-10 10:41:07,064 - __main__ - INFO - ndcg@10        : 0.3316
+2026-01-10 10:41:07,064 - __main__ - INFO - mrr            : 0.4006
+2026-01-10 10:41:07,064 - __main__ - INFO - map            : 0.2523
+2026-01-10 10:41:07,064 - __main__ - INFO - ==================================================
+
+2026-01-10 10:41:07,064 - __main__ - INFO - Pipeline completed for fiqa - lastturn
+2026-01-10 10:41:07,064 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:07,064 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:07,064 - __main__ - INFO - Running retrieval pipeline for govt - questions
+2026-01-10 10:41:07,064 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:07,064 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-10 10:41:07,064 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-10 10:41:07,681 - __main__ - INFO - Loaded 49607 documents from corpus
+2026-01-10 10:41:07,689 - __main__ - INFO - Corpus stats: {'total_documents': 49607, 'total_characters': 84739489, 'avg_document_length': 1708.216360594271}
+2026-01-10 10:41:07,689 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/govt
+2026-01-10 10:41:07,689 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/govt
+2026-01-10 10:41:07,748 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/govt/faiss.index
+2026-01-10 10:41:07,753 - __main__ - INFO - Loaded 49607 document IDs
+2026-01-10 10:41:07,753 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 49607, 'num_doc_ids': 49607}
+2026-01-10 10:41:07,766 - __main__ - INFO - Loading queries from subtask_A/input_data/govt_questions_input.jsonl
+2026-01-10 10:41:07,767 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/govt_questions_input.jsonl
+2026-01-10 10:41:07,768 - __main__ - INFO - Loaded 201 queries from MTRAGEval input
+2026-01-10 10:41:07,769 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:07,769 - __main__ - INFO - Sample query of questions: ([Query(query_id='5b2404d71f9ff7edabddb3b1a8b329e7<::>1', text='"What are the sheltered rooms designated for use?'), Query(query_id='5b2404d71f9ff7edabddb3b1a8b329e7<::>2', text='"What are the sheltered rooms designated for use?\nWhat items should I keep?')]
+2026-01-10 10:41:07,769 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:07,769 - __main__ - INFO - Query stats: {'total_queries': 201, 'total_characters': 44733, 'avg_query_length': 222.55223880597015}
+2026-01-10 10:41:07,769 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/govt_questions_input.jsonl
+2026-01-10 10:41:07,770 - __main__ - INFO - Loaded 201 tasks from MTRAGEval input
+2026-01-10 10:41:07,770 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:07,770 - __main__ - INFO - Sample MTRAGEval Input (govt - questions):
+2026-01-10 10:41:07,770 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:07,770 - __main__ - INFO - {
+  "conversation_id": "5b2404d71f9ff7edabddb3b1a8b329e7",
+  "task_id": "5b2404d71f9ff7edabddb3b1a8b329e7<::>1",
+  "Collection": "mt-rag-govt-elser-512-100-20240611",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "\"What are the sheltered rooms designated for use?"
+    }
+  ]
+}
+2026-01-10 10:41:07,770 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:07,770 - __main__ - INFO - Retrieving top-10 documents for 201 queries...
+2026-01-10 10:41:07,770 - __main__ - INFO - Encoding 201 queries...
+2026-01-10 10:41:07,770 - __main__ - INFO - Encoding 201 texts...
+2026-01-10 10:41:16,517 - __main__ - INFO - Encoded 201 texts. Shape: (201, 1024)
+2026-01-10 10:41:17,121 - __main__ - INFO - Retrieved results for 201 queries
+2026-01-10 10:41:17,121 - __main__ - INFO - Retrieval stats: {'total_queries': 201, 'avg_results_per_query': 10.0}
+2026-01-10 10:41:17,121 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/questions_results.tsv
+2026-01-10 10:41:17,121 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/questions_results.tsv
+2026-01-10 10:41:17,123 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/questions_results.tsv
+2026-01-10 10:41:17,123 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/questions_results_submission.jsonl
+2026-01-10 10:41:17,123 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/questions_results_submission.jsonl
+2026-01-10 10:41:17,123 - __main__ - INFO -   Input data contains 201 tasks
+2026-01-10 10:41:17,123 - __main__ - INFO -   Results contain 201 queries
+2026-01-10 10:41:17,156 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/questions_results_submission.jsonl
+2026-01-10 10:41:17,156 - __main__ - INFO - Matched: 201 queries
+2026-01-10 10:41:17,156 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:41:17,156 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/govt/qrels/dev.tsv
+2026-01-10 10:41:17,156 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/govt/qrels/dev.tsv
+2026-01-10 10:41:17,157 - __main__ - INFO - Loaded qrels for 201 queries
+2026-01-10 10:41:17,157 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:41:17,165 - __main__ - INFO - Evaluation complete. Processed 201 queries
+2026-01-10 10:41:17,166 - __main__ - INFO - 
+==================================================
+2026-01-10 10:41:17,166 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:41:17,166 - __main__ - INFO - ==================================================
+2026-01-10 10:41:17,166 - __main__ - INFO - recall@1       : 0.1002
+2026-01-10 10:41:17,166 - __main__ - INFO - recall@3       : 0.2197
+2026-01-10 10:41:17,166 - __main__ - INFO - recall@5       : 0.2821
+2026-01-10 10:41:17,166 - __main__ - INFO - recall@10      : 0.3808
+2026-01-10 10:41:17,166 - __main__ - INFO - ndcg@1         : 0.2139
+2026-01-10 10:41:17,166 - __main__ - INFO - ndcg@3         : 0.2196
+2026-01-10 10:41:17,166 - __main__ - INFO - ndcg@5         : 0.2491
+2026-01-10 10:41:17,166 - __main__ - INFO - ndcg@10        : 0.2882
+2026-01-10 10:41:17,166 - __main__ - INFO - mrr            : 0.2957
+2026-01-10 10:41:17,166 - __main__ - INFO - map            : 0.2290
+2026-01-10 10:41:17,166 - __main__ - INFO - ==================================================
+
+2026-01-10 10:41:17,166 - __main__ - INFO - Pipeline completed for govt - questions
+2026-01-10 10:41:17,166 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:17,166 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:17,166 - __main__ - INFO - Running retrieval pipeline for govt - rewrite
+2026-01-10 10:41:17,166 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:17,166 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-10 10:41:17,166 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-10 10:41:17,621 - __main__ - INFO - Loaded 49607 documents from corpus
+2026-01-10 10:41:17,628 - __main__ - INFO - Corpus stats: {'total_documents': 49607, 'total_characters': 84739489, 'avg_document_length': 1708.216360594271}
+2026-01-10 10:41:17,629 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/govt
+2026-01-10 10:41:17,629 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/govt
+2026-01-10 10:41:17,750 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/govt/faiss.index
+2026-01-10 10:41:17,754 - __main__ - INFO - Loaded 49607 document IDs
+2026-01-10 10:41:17,755 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 49607, 'num_doc_ids': 49607}
+2026-01-10 10:41:17,768 - __main__ - INFO - Loading queries from subtask_A/input_data/govt_rewrite_input.jsonl
+2026-01-10 10:41:17,769 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/govt_rewrite_input.jsonl
+2026-01-10 10:41:17,772 - __main__ - INFO - Loaded 201 queries from MTRAGEval input
+2026-01-10 10:41:17,772 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:17,772 - __main__ - INFO - Sample query of rewrite: ([Query(query_id='5b2404d71f9ff7edabddb3b1a8b329e7<::>1', text='"What are the sheltered rooms designated for use?'), Query(query_id='5b2404d71f9ff7edabddb3b1a8b329e7<::>2', text='What items should I keep in the safe room?')]
+2026-01-10 10:41:17,772 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:17,772 - __main__ - INFO - Query stats: {'total_queries': 201, 'total_characters': 11723, 'avg_query_length': 58.32338308457712}
+2026-01-10 10:41:17,772 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/govt_rewrite_input.jsonl
+2026-01-10 10:41:17,772 - __main__ - INFO - Loaded 201 tasks from MTRAGEval input
+2026-01-10 10:41:17,772 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:17,772 - __main__ - INFO - Sample MTRAGEval Input (govt - rewrite):
+2026-01-10 10:41:17,772 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:17,772 - __main__ - INFO - {
+  "conversation_id": "5b2404d71f9ff7edabddb3b1a8b329e7",
+  "task_id": "5b2404d71f9ff7edabddb3b1a8b329e7<::>1",
+  "Collection": "mt-rag-govt-elser-512-100-20240611",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "\"What are the sheltered rooms designated for use?"
+    }
+  ]
+}
+2026-01-10 10:41:17,772 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:17,772 - __main__ - INFO - Retrieving top-10 documents for 201 queries...
+2026-01-10 10:41:17,772 - __main__ - INFO - Encoding 201 queries...
+2026-01-10 10:41:17,773 - __main__ - INFO - Encoding 201 texts...
+2026-01-10 10:41:20,560 - __main__ - INFO - Encoded 201 texts. Shape: (201, 1024)
+2026-01-10 10:41:21,192 - __main__ - INFO - Retrieved results for 201 queries
+2026-01-10 10:41:21,193 - __main__ - INFO - Retrieval stats: {'total_queries': 201, 'avg_results_per_query': 10.0}
+2026-01-10 10:41:21,193 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/rewrite_results.tsv
+2026-01-10 10:41:21,193 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/rewrite_results.tsv
+2026-01-10 10:41:21,194 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/rewrite_results.tsv
+2026-01-10 10:41:21,194 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/rewrite_results_submission.jsonl
+2026-01-10 10:41:21,194 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/rewrite_results_submission.jsonl
+2026-01-10 10:41:21,194 - __main__ - INFO -   Input data contains 201 tasks
+2026-01-10 10:41:21,194 - __main__ - INFO -   Results contain 201 queries
+2026-01-10 10:41:21,236 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/rewrite_results_submission.jsonl
+2026-01-10 10:41:21,236 - __main__ - INFO - Matched: 201 queries
+2026-01-10 10:41:21,236 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:41:21,236 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/govt/qrels/dev.tsv
+2026-01-10 10:41:21,236 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/govt/qrels/dev.tsv
+2026-01-10 10:41:21,236 - __main__ - INFO - Loaded qrels for 201 queries
+2026-01-10 10:41:21,236 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:41:21,245 - __main__ - INFO - Evaluation complete. Processed 201 queries
+2026-01-10 10:41:21,245 - __main__ - INFO - 
+==================================================
+2026-01-10 10:41:21,246 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:41:21,246 - __main__ - INFO - ==================================================
+2026-01-10 10:41:21,246 - __main__ - INFO - recall@1       : 0.1496
+2026-01-10 10:41:21,246 - __main__ - INFO - recall@3       : 0.3557
+2026-01-10 10:41:21,246 - __main__ - INFO - recall@5       : 0.4477
+2026-01-10 10:41:21,246 - __main__ - INFO - recall@10      : 0.5882
+2026-01-10 10:41:21,246 - __main__ - INFO - ndcg@1         : 0.3383
+2026-01-10 10:41:21,246 - __main__ - INFO - ndcg@3         : 0.3564
+2026-01-10 10:41:21,246 - __main__ - INFO - ndcg@5         : 0.3928
+2026-01-10 10:41:21,246 - __main__ - INFO - ndcg@10        : 0.4498
+2026-01-10 10:41:21,246 - __main__ - INFO - mrr            : 0.4751
+2026-01-10 10:41:21,246 - __main__ - INFO - map            : 0.3524
+2026-01-10 10:41:21,246 - __main__ - INFO - ==================================================
+
+2026-01-10 10:41:21,246 - __main__ - INFO - Pipeline completed for govt - rewrite
+2026-01-10 10:41:21,246 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:21,246 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:21,246 - __main__ - INFO - Running retrieval pipeline for govt - lastturn
+2026-01-10 10:41:21,246 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:21,246 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-10 10:41:21,246 - __main__ - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-10 10:41:21,867 - __main__ - INFO - Loaded 49607 documents from corpus
+2026-01-10 10:41:21,875 - __main__ - INFO - Corpus stats: {'total_documents': 49607, 'total_characters': 84739489, 'avg_document_length': 1708.216360594271}
+2026-01-10 10:41:21,876 - __main__ - INFO - Loading existing index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/govt
+2026-01-10 10:41:21,876 - __main__ - INFO - Loading index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/govt
+2026-01-10 10:41:21,943 - __main__ - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/indexes/govt/faiss.index
+2026-01-10 10:41:21,947 - __main__ - INFO - Loaded 49607 document IDs
+2026-01-10 10:41:21,947 - __main__ - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 49607, 'num_doc_ids': 49607}
+2026-01-10 10:41:21,961 - __main__ - INFO - Loading queries from subtask_A/input_data/govt_lastturn_input.jsonl
+2026-01-10 10:41:21,961 - __main__ - INFO - Loading queries from MTRAGEval input: subtask_A/input_data/govt_lastturn_input.jsonl
+2026-01-10 10:41:21,963 - __main__ - INFO - Loaded 201 queries from MTRAGEval input
+2026-01-10 10:41:21,964 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:21,964 - __main__ - INFO - Sample query of lastturn: ([Query(query_id='5b2404d71f9ff7edabddb3b1a8b329e7<::>1', text='"What are the sheltered rooms designated for use?'), Query(query_id='5b2404d71f9ff7edabddb3b1a8b329e7<::>2', text='What items should I keep?')]
+2026-01-10 10:41:21,964 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:21,964 - __main__ - INFO - Query stats: {'total_queries': 201, 'total_characters': 9379, 'avg_query_length': 46.66169154228856}
+2026-01-10 10:41:21,964 - __main__ - INFO - Loading MTRAGEval input from subtask_A/input_data/govt_lastturn_input.jsonl
+2026-01-10 10:41:21,965 - __main__ - INFO - Loaded 201 tasks from MTRAGEval input
+2026-01-10 10:41:21,965 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:21,965 - __main__ - INFO - Sample MTRAGEval Input (govt - lastturn):
+2026-01-10 10:41:21,965 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:21,965 - __main__ - INFO - {
+  "conversation_id": "5b2404d71f9ff7edabddb3b1a8b329e7",
+  "task_id": "5b2404d71f9ff7edabddb3b1a8b329e7<::>1",
+  "Collection": "mt-rag-govt-elser-512-100-20240611",
+  "input": [
+    {
+      "speaker": "user",
+      "text": "\"What are the sheltered rooms designated for use?"
+    }
+  ]
+}
+2026-01-10 10:41:21,965 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:21,965 - __main__ - INFO - Retrieving top-10 documents for 201 queries...
+2026-01-10 10:41:21,965 - __main__ - INFO - Encoding 201 queries...
+2026-01-10 10:41:21,965 - __main__ - INFO - Encoding 201 texts...
+2026-01-10 10:41:24,215 - __main__ - INFO - Encoded 201 texts. Shape: (201, 1024)
+2026-01-10 10:41:24,825 - __main__ - INFO - Retrieved results for 201 queries
+2026-01-10 10:41:24,825 - __main__ - INFO - Retrieval stats: {'total_queries': 201, 'avg_results_per_query': 10.0}
+2026-01-10 10:41:24,825 - __main__ - INFO - Saving TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/lastturn_results.tsv
+2026-01-10 10:41:24,825 - __main__ - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/lastturn_results.tsv
+2026-01-10 10:41:24,826 - __main__ - INFO - Saved TSV results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/lastturn_results.tsv
+2026-01-10 10:41:24,827 - __main__ - INFO - Saving JSONL submission to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/lastturn_results_submission.jsonl
+2026-01-10 10:41:24,827 - __main__ - INFO - Saving MTRAGEval format output to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/lastturn_results_submission.jsonl
+2026-01-10 10:41:24,827 - __main__ - INFO -   Input data contains 201 tasks
+2026-01-10 10:41:24,827 - __main__ - INFO -   Results contain 201 queries
+2026-01-10 10:41:24,866 - __main__ - INFO - Saved MTRAGEval format results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A/result1/govt/lastturn_results_submission.jsonl
+2026-01-10 10:41:24,866 - __main__ - INFO - Matched: 201 queries
+2026-01-10 10:41:24,866 - __main__ - INFO - Results saved in both TSV and JSONL formats
+2026-01-10 10:41:24,866 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/govt/qrels/dev.tsv
+2026-01-10 10:41:24,866 - __main__ - INFO - Loading qrels from /home/jovyan/work/nttqua/mt-rag-benchmark/human/retrieval_tasks/govt/qrels/dev.tsv
+2026-01-10 10:41:24,866 - __main__ - INFO - Loaded qrels for 201 queries
+2026-01-10 10:41:24,866 - __main__ - INFO - Evaluating retrieval results...
+2026-01-10 10:41:24,876 - __main__ - INFO - Evaluation complete. Processed 201 queries
+2026-01-10 10:41:24,876 - __main__ - INFO - 
+==================================================
+2026-01-10 10:41:24,876 - __main__ - INFO - EVALUATION METRICS
+2026-01-10 10:41:24,876 - __main__ - INFO - ==================================================
+2026-01-10 10:41:24,876 - __main__ - INFO - recall@1       : 0.1407
+2026-01-10 10:41:24,876 - __main__ - INFO - recall@3       : 0.3142
+2026-01-10 10:41:24,876 - __main__ - INFO - recall@5       : 0.3926
+2026-01-10 10:41:24,876 - __main__ - INFO - recall@10      : 0.4945
+2026-01-10 10:41:24,876 - __main__ - INFO - ndcg@1         : 0.3234
+2026-01-10 10:41:24,876 - __main__ - INFO - ndcg@3         : 0.3244
+2026-01-10 10:41:24,876 - __main__ - INFO - ndcg@5         : 0.3534
+2026-01-10 10:41:24,876 - __main__ - INFO - ndcg@10        : 0.3954
+2026-01-10 10:41:24,876 - __main__ - INFO - mrr            : 0.4363
+2026-01-10 10:41:24,876 - __main__ - INFO - map            : 0.3145
+2026-01-10 10:41:24,876 - __main__ - INFO - ==================================================
+
+2026-01-10 10:41:24,876 - __main__ - INFO - Pipeline completed for govt - lastturn
+2026-01-10 10:41:24,876 - __main__ - INFO - ======================================================================
+
+2026-01-10 10:41:24,876 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:24,876 - __main__ - INFO - SUMMARY OF ALL RESULTS
+2026-01-10 10:41:24,876 - __main__ - INFO - ======================================================================
+2026-01-10 10:41:24,876 - __main__ - INFO - 
+Dataset: clapnq
+2026-01-10 10:41:24,876 - __main__ - INFO - ----------------------------------------------------------------------
+2026-01-10 10:41:24,876 - __main__ - INFO - 
+Query Type: questions
+2026-01-10 10:41:24,876 - __main__ - INFO - recall@1       : 0.0748
+2026-01-10 10:41:24,876 - __main__ - INFO - recall@3       : 0.2032
+2026-01-10 10:41:24,876 - __main__ - INFO - recall@5       : 0.2739
+2026-01-10 10:41:24,877 - __main__ - INFO - recall@10      : 0.3666
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@1         : 0.2019
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@3         : 0.2144
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@5         : 0.2415
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@10        : 0.2811
+2026-01-10 10:41:24,877 - __main__ - INFO - mrr            : 0.3073
+2026-01-10 10:41:24,877 - __main__ - INFO - map            : 0.2114
+2026-01-10 10:41:24,877 - __main__ - INFO - 
+Query Type: rewrite
+2026-01-10 10:41:24,877 - __main__ - INFO - recall@1       : 0.1777
+2026-01-10 10:41:24,877 - __main__ - INFO - recall@3       : 0.3995
+2026-01-10 10:41:24,877 - __main__ - INFO - recall@5       : 0.4995
+2026-01-10 10:41:24,877 - __main__ - INFO - recall@10      : 0.6188
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@1         : 0.4615
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@3         : 0.4295
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@5         : 0.4622
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@10        : 0.5132
+2026-01-10 10:41:24,877 - __main__ - INFO - mrr            : 0.5781
+2026-01-10 10:41:24,877 - __main__ - INFO - map            : 0.4116
+2026-01-10 10:41:24,877 - __main__ - INFO - 
+Query Type: lastturn
+2026-01-10 10:41:24,877 - __main__ - INFO - recall@1       : 0.1577
+2026-01-10 10:41:24,877 - __main__ - INFO - recall@3       : 0.3466
+2026-01-10 10:41:24,877 - __main__ - INFO - recall@5       : 0.4265
+2026-01-10 10:41:24,877 - __main__ - INFO - recall@10      : 0.5231
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@1         : 0.3990
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@3         : 0.3777
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@5         : 0.4012
+2026-01-10 10:41:24,877 - __main__ - INFO - ndcg@10        : 0.4420
+2026-01-10 10:41:24,877 - __main__ - INFO - mrr            : 0.5057
+2026-01-10 10:41:24,877 - __main__ - INFO - map            : 0.3560
+2026-01-10 10:41:24,877 - __main__ - INFO - 
+Dataset: cloud
+2026-01-10 10:41:24,878 - __main__ - INFO - ----------------------------------------------------------------------
+2026-01-10 10:41:24,878 - __main__ - INFO - 
+Query Type: questions
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@1       : 0.0529
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@3       : 0.1315
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@5       : 0.2003
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@10      : 0.2782
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@1         : 0.1277
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@3         : 0.1332
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@5         : 0.1627
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@10        : 0.1938
+2026-01-10 10:41:24,878 - __main__ - INFO - mrr            : 0.2107
+2026-01-10 10:41:24,878 - __main__ - INFO - map            : 0.1354
+2026-01-10 10:41:24,878 - __main__ - INFO - 
+Query Type: rewrite
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@1       : 0.1528
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@3       : 0.2929
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@5       : 0.3633
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@10      : 0.4742
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@1         : 0.3138
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@3         : 0.3001
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@5         : 0.3283
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@10        : 0.3765
+2026-01-10 10:41:24,878 - __main__ - INFO - mrr            : 0.4208
+2026-01-10 10:41:24,878 - __main__ - INFO - map            : 0.2922
+2026-01-10 10:41:24,878 - __main__ - INFO - 
+Query Type: lastturn
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@1       : 0.1588
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@3       : 0.3060
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@5       : 0.3627
+2026-01-10 10:41:24,878 - __main__ - INFO - recall@10      : 0.4417
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@1         : 0.3032
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@3         : 0.3085
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@5         : 0.3315
+2026-01-10 10:41:24,878 - __main__ - INFO - ndcg@10        : 0.3672
+2026-01-10 10:41:24,878 - __main__ - INFO - mrr            : 0.4197
+2026-01-10 10:41:24,879 - __main__ - INFO - map            : 0.2907
+2026-01-10 10:41:24,879 - __main__ - INFO - 
+Dataset: fiqa
+2026-01-10 10:41:24,879 - __main__ - INFO - ----------------------------------------------------------------------
+2026-01-10 10:41:24,879 - __main__ - INFO - 
+Query Type: questions
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@1       : 0.0883
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@3       : 0.1378
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@5       : 0.1835
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@10      : 0.2418
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@1         : 0.1889
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@3         : 0.1506
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@5         : 0.1732
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@10        : 0.1981
+2026-01-10 10:41:24,879 - __main__ - INFO - mrr            : 0.2348
+2026-01-10 10:41:24,879 - __main__ - INFO - map            : 0.1526
+2026-01-10 10:41:24,879 - __main__ - INFO - 
+Query Type: rewrite
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@1       : 0.1392
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@3       : 0.2683
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@5       : 0.3225
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@10      : 0.4437
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@1         : 0.3222
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@3         : 0.2900
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@5         : 0.3096
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@10        : 0.3600
+2026-01-10 10:41:24,879 - __main__ - INFO - mrr            : 0.4358
+2026-01-10 10:41:24,879 - __main__ - INFO - map            : 0.2687
+2026-01-10 10:41:24,879 - __main__ - INFO - 
+Query Type: lastturn
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@1       : 0.1338
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@3       : 0.2446
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@5       : 0.3132
+2026-01-10 10:41:24,879 - __main__ - INFO - recall@10      : 0.3972
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@1         : 0.3000
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@3         : 0.2698
+2026-01-10 10:41:24,879 - __main__ - INFO - ndcg@5         : 0.2954
+2026-01-10 10:41:24,880 - __main__ - INFO - ndcg@10        : 0.3316
+2026-01-10 10:41:24,880 - __main__ - INFO - mrr            : 0.4006
+2026-01-10 10:41:24,880 - __main__ - INFO - map            : 0.2523
+2026-01-10 10:41:24,880 - __main__ - INFO - 
+Dataset: govt
+2026-01-10 10:41:24,880 - __main__ - INFO - ----------------------------------------------------------------------
+2026-01-10 10:41:24,880 - __main__ - INFO - 
+Query Type: questions
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@1       : 0.1002
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@3       : 0.2197
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@5       : 0.2821
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@10      : 0.3808
+2026-01-10 10:41:24,880 - __main__ - INFO - ndcg@1         : 0.2139
+2026-01-10 10:41:24,880 - __main__ - INFO - ndcg@3         : 0.2196
+2026-01-10 10:41:24,880 - __main__ - INFO - ndcg@5         : 0.2491
+2026-01-10 10:41:24,880 - __main__ - INFO - ndcg@10        : 0.2882
+2026-01-10 10:41:24,880 - __main__ - INFO - mrr            : 0.2957
+2026-01-10 10:41:24,880 - __main__ - INFO - map            : 0.2290
+2026-01-10 10:41:24,880 - __main__ - INFO - 
+Query Type: rewrite
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@1       : 0.1496
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@3       : 0.3557
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@5       : 0.4477
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@10      : 0.5882
+2026-01-10 10:41:24,880 - __main__ - INFO - ndcg@1         : 0.3383
+2026-01-10 10:41:24,880 - __main__ - INFO - ndcg@3         : 0.3564
+2026-01-10 10:41:24,880 - __main__ - INFO - ndcg@5         : 0.3928
+2026-01-10 10:41:24,880 - __main__ - INFO - ndcg@10        : 0.4498
+2026-01-10 10:41:24,880 - __main__ - INFO - mrr            : 0.4751
+2026-01-10 10:41:24,880 - __main__ - INFO - map            : 0.3524
+2026-01-10 10:41:24,880 - __main__ - INFO - 
+Query Type: lastturn
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@1       : 0.1407
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@3       : 0.3142
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@5       : 0.3926
+2026-01-10 10:41:24,880 - __main__ - INFO - recall@10      : 0.4945
+2026-01-10 10:41:24,880 - __main__ - INFO - ndcg@1         : 0.3234
+2026-01-10 10:41:24,881 - __main__ - INFO - ndcg@3         : 0.3244
+2026-01-10 10:41:24,881 - __main__ - INFO - ndcg@5         : 0.3534
+2026-01-10 10:41:24,881 - __main__ - INFO - ndcg@10        : 0.3954
+2026-01-10 10:41:24,881 - __main__ - INFO - mrr            : 0.4363
+2026-01-10 10:41:24,881 - __main__ - INFO - map            : 0.3145
+2026-01-10 10:41:24,881 - __main__ - INFO - 
+======================================================================
+2026-01-10 10:41:24,888 - __main__ - INFO - CSV summary saved to subtask_A/results_summary.csv

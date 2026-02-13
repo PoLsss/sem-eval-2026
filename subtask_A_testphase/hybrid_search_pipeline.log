@@ -1,0 +1,294 @@
+2026-01-15 16:00:38,934 - INFO - ======================================================================
+2026-01-15 16:00:38,934 - INFO - HYBRID SEARCH RETRIEVAL PIPELINE - TEST PHASE
+2026-01-15 16:00:38,934 - INFO - ======================================================================
+2026-01-15 16:00:38,934 - INFO - Configuration:
+2026-01-15 16:00:38,934 - INFO -   Embedding Model: BAAI/bge-m3
+2026-01-15 16:00:38,934 - INFO -   Device: cpu
+2026-01-15 16:00:38,934 - INFO -   Similarity Metric: cosine
+2026-01-15 16:00:38,934 - INFO -   Input File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:00:38,934 - INFO -   Output File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:00:38,934 - INFO - ======================================================================
+
+2026-01-15 16:00:38,934 - INFO - Initializing pipeline components...
+2026-01-15 16:00:41,453 - INFO - Loading embedding model: BAAI/bge-m3
+2026-01-15 16:00:41,454 - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2026-01-15 16:00:48,093 - INFO - Model loaded on device: cpu
+2026-01-15 16:00:48,093 - INFO - Max sequence length: 8192
+2026-01-15 16:00:48,093 - INFO - Components initialized
+2026-01-15 16:00:48,093 - INFO - Loading queries from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:00:48,095 - INFO - Loaded 507 queries from 4 collections
+2026-01-15 16:00:48,096 - INFO -   - fiqa: 77 queries
+2026-01-15 16:00:48,096 - INFO -   - ibmcloud: 131 queries
+2026-01-15 16:00:48,096 - INFO -   - clapnq: 142 queries
+2026-01-15 16:00:48,096 - INFO -   - govt: 157 queries
+2026-01-15 16:00:48,096 - INFO - ======================================================================
+2026-01-15 16:00:48,096 - INFO - Processing Collection: fiqa
+2026-01-15 16:00:48,096 - INFO - Number of queries: 77
+2026-01-15 16:00:48,096 - INFO - Weights - BM25: 0.3, Vector: 0.7
+2026-01-15 16:00:48,096 - INFO - ======================================================================
+2026-01-15 16:00:48,096 - INFO - Creating new retriever for collection 'fiqa'
+2026-01-15 16:00:48,096 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 16:00:48,347 - INFO - Loaded 61022 documents from corpus
+2026-01-15 16:00:48,347 - INFO - Loaded corpus for 'fiqa': 61022 documents
+2026-01-15 16:00:48,347 - INFO - Loading FAISS index for 'fiqa' from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 16:00:48,503 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/faiss.index
+2026-01-15 16:00:48,507 - INFO - Loaded 61022 document IDs
+2026-01-15 16:00:48,507 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 61022, 'num_doc_ids': 61022}
+2026-01-15 16:00:50,794 - INFO - BM25 index built for 61022 documents
+2026-01-15 16:00:50,875 - ERROR - Error processing collection fiqa: "HybridRetriever" object has no field "bm25_retriever"
+2026-01-15 16:00:51,006 - INFO - ======================================================================
+2026-01-15 16:00:51,006 - INFO - Processing Collection: ibmcloud
+2026-01-15 16:00:51,006 - INFO - Number of queries: 131
+2026-01-15 16:00:51,006 - INFO - Weights - BM25: 0.3, Vector: 0.7
+2026-01-15 16:00:51,006 - INFO - ======================================================================
+2026-01-15 16:00:51,006 - INFO - Creating new retriever for collection 'ibmcloud'
+2026-01-15 16:00:51,006 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/cloud.jsonl
+2026-01-15 16:00:51,664 - INFO - Loaded 72442 documents from corpus
+2026-01-15 16:00:51,664 - INFO - Loaded corpus for 'ibmcloud': 72442 documents
+2026-01-15 16:00:51,664 - INFO - Loading FAISS index for 'ibmcloud' from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud
+2026-01-15 16:00:51,754 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/cloud/faiss.index
+2026-01-15 16:00:51,757 - INFO - Loaded 72442 document IDs
+2026-01-15 16:00:51,758 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 72442, 'num_doc_ids': 72442}
+2026-01-15 16:00:55,663 - INFO - BM25 index built for 72442 documents
+2026-01-15 16:00:55,815 - ERROR - Error processing collection ibmcloud: "HybridRetriever" object has no field "bm25_retriever"
+2026-01-15 16:00:56,014 - INFO - ======================================================================
+2026-01-15 16:00:56,014 - INFO - Processing Collection: clapnq
+2026-01-15 16:00:56,014 - INFO - Number of queries: 142
+2026-01-15 16:00:56,014 - INFO - Weights - BM25: 0.3, Vector: 0.7
+2026-01-15 16:00:56,014 - INFO - ======================================================================
+2026-01-15 16:00:56,014 - INFO - Creating new retriever for collection 'clapnq'
+2026-01-15 16:00:56,014 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/clapnq.jsonl
+2026-01-15 16:00:56,976 - INFO - Loaded 183408 documents from corpus
+2026-01-15 16:00:56,976 - INFO - Loaded corpus for 'clapnq': 183408 documents
+2026-01-15 16:00:56,976 - INFO - Loading FAISS index for 'clapnq' from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq
+2026-01-15 16:00:57,422 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/clapnq/faiss.index
+2026-01-15 16:00:57,435 - INFO - Loaded 183408 document IDs
+2026-01-15 16:00:57,435 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 183408, 'num_doc_ids': 183408}
+2026-01-15 16:01:03,477 - INFO - BM25 index built for 183408 documents
+2026-01-15 16:01:03,687 - ERROR - Error processing collection clapnq: "HybridRetriever" object has no field "bm25_retriever"
+2026-01-15 16:01:04,010 - INFO - ======================================================================
+2026-01-15 16:01:04,011 - INFO - Processing Collection: govt
+2026-01-15 16:01:04,011 - INFO - Number of queries: 157
+2026-01-15 16:01:04,011 - INFO - Weights - BM25: 0.3, Vector: 0.7
+2026-01-15 16:01:04,011 - INFO - ======================================================================
+2026-01-15 16:01:04,011 - INFO - Creating new retriever for collection 'govt'
+2026-01-15 16:01:04,011 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/govt.jsonl
+2026-01-15 16:01:04,451 - INFO - Loaded 49607 documents from corpus
+2026-01-15 16:01:04,451 - INFO - Loaded corpus for 'govt': 49607 documents
+2026-01-15 16:01:04,451 - INFO - Loading FAISS index for 'govt' from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt
+2026-01-15 16:01:04,551 - INFO - Loaded FAISS index from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/govt/faiss.index
+2026-01-15 16:01:04,556 - INFO - Loaded 49607 document IDs
+2026-01-15 16:01:04,556 - INFO - Loaded metadata: {'embedding_dim': 1024, 'similarity_metric': 'cosine', 'num_vectors': 49607, 'num_doc_ids': 49607}
+2026-01-15 16:01:08,024 - INFO - BM25 index built for 49607 documents
+2026-01-15 16:01:08,147 - ERROR - Error processing collection govt: "HybridRetriever" object has no field "bm25_retriever"
+2026-01-15 16:01:08,315 - INFO - Saving results to /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:01:08,315 - INFO - ✓ Results saved: 0 queries
+2026-01-15 16:01:08,315 - INFO - ✓ Output file: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:01:08,315 - INFO - 
+======================================================================
+2026-01-15 16:01:08,315 - INFO - HYBRID SEARCH PIPELINE COMPLETED SUCCESSFULLY!
+2026-01-15 16:01:08,315 - INFO - ======================================================================
+2026-01-15 16:01:08,316 - INFO - Total queries processed: 0
+2026-01-15 16:01:08,316 - INFO - Collections processed: 4
+2026-01-15 16:01:08,316 - INFO - Hybrid weights - BM25: 0.3, Vector: 0.7
+2026-01-15 16:01:08,316 - INFO - Output file: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:01:08,316 - INFO - ======================================================================
+2026-01-15 16:37:35,013 - INFO - ======================================================================
+2026-01-15 16:37:35,013 - INFO - HYBRID SEARCH RETRIEVAL PIPELINE - TEST PHASE
+2026-01-15 16:37:35,013 - INFO - ======================================================================
+2026-01-15 16:37:35,013 - INFO - Configuration:
+2026-01-15 16:37:35,013 - INFO -   Embedding Model: BAAI/bge-m3
+2026-01-15 16:37:35,013 - INFO -   Device: cpu
+2026-01-15 16:37:35,013 - INFO -   Similarity Metric: cosine
+2026-01-15 16:37:35,013 - INFO -   Input File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:37:35,013 - INFO -   Output File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:37:35,013 - INFO - ======================================================================
+
+2026-01-15 16:37:35,013 - INFO - Initializing pipeline components...
+2026-01-15 16:37:37,522 - INFO - Loading embedding model: BAAI/bge-m3
+2026-01-15 16:37:37,523 - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2026-01-15 16:37:43,813 - INFO - Model loaded on device: cpu
+2026-01-15 16:37:43,813 - INFO - Max sequence length: 8192
+2026-01-15 16:37:43,813 - INFO - Components initialized
+2026-01-15 16:37:43,813 - INFO - Loading queries from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:37:43,815 - INFO - Loaded 507 queries from 4 collections
+2026-01-15 16:37:43,815 - INFO -   - fiqa: 77 queries
+2026-01-15 16:37:43,815 - INFO -   - ibmcloud: 131 queries
+2026-01-15 16:37:43,815 - INFO -   - clapnq: 142 queries
+2026-01-15 16:37:43,816 - INFO -   - govt: 157 queries
+2026-01-15 16:37:43,816 - INFO - ======================================================================
+2026-01-15 16:37:43,816 - INFO - Processing Collection: fiqa
+2026-01-15 16:37:43,816 - INFO - Number of queries: 77
+2026-01-15 16:37:43,816 - INFO - Weights - BM25: 0.3, Vector: 0.7
+2026-01-15 16:37:43,816 - INFO - ======================================================================
+2026-01-15 16:37:43,816 - INFO - Creating new retriever for collection 'fiqa'
+2026-01-15 16:37:43,816 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 16:37:44,065 - INFO - Loaded 61022 documents from corpus
+2026-01-15 16:37:44,065 - INFO - Loaded corpus for 'fiqa': 61022 documents
+2026-01-15 16:37:47,491 - INFO - BM25 index built for 61022 documents
+2026-01-15 16:37:47,502 - INFO - Encoding 61022 documents for indexing...
+2026-01-15 16:37:47,502 - INFO - Encoding 61022 texts...
+2026-01-15 16:44:32,697 - INFO - ======================================================================
+2026-01-15 16:44:32,697 - INFO - HYBRID SEARCH RETRIEVAL PIPELINE - TEST PHASE
+2026-01-15 16:44:32,697 - INFO - ======================================================================
+2026-01-15 16:44:32,697 - INFO - Configuration:
+2026-01-15 16:44:32,697 - INFO -   Embedding Model: BAAI/bge-m3
+2026-01-15 16:44:32,697 - INFO -   Device: cpu
+2026-01-15 16:44:32,697 - INFO -   Similarity Metric: cosine
+2026-01-15 16:44:32,697 - INFO -   Input File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:44:32,697 - INFO -   Output File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:44:32,697 - INFO - ======================================================================
+
+2026-01-15 16:44:32,697 - INFO - Initializing pipeline components...
+2026-01-15 16:44:35,224 - INFO - Loading embedding model: BAAI/bge-m3
+2026-01-15 16:44:35,225 - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2026-01-15 16:44:41,567 - INFO - Model loaded on device: cpu
+2026-01-15 16:44:41,567 - INFO - Max sequence length: 8192
+2026-01-15 16:44:41,567 - INFO - Components initialized
+2026-01-15 16:44:41,567 - INFO - Loading queries from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:44:41,569 - INFO - Loaded 507 queries from 4 collections
+2026-01-15 16:44:41,569 - INFO -   - fiqa: 77 queries
+2026-01-15 16:44:41,569 - INFO -   - ibmcloud: 131 queries
+2026-01-15 16:44:41,569 - INFO -   - clapnq: 142 queries
+2026-01-15 16:44:41,569 - INFO -   - govt: 157 queries
+2026-01-15 16:44:41,569 - INFO - ======================================================================
+2026-01-15 16:44:41,569 - INFO - Processing Collection: fiqa
+2026-01-15 16:44:41,569 - INFO - Number of queries: 77
+2026-01-15 16:44:41,569 - INFO - Weights - BM25: 0.3, Vector: 0.7
+2026-01-15 16:44:41,569 - INFO - ======================================================================
+2026-01-15 16:44:41,569 - INFO - Creating new retriever for collection 'fiqa'
+2026-01-15 16:44:41,569 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 16:44:41,823 - INFO - Loaded 61022 documents from corpus
+2026-01-15 16:44:41,823 - INFO - Loaded corpus for 'fiqa': 61022 documents
+2026-01-15 16:44:45,266 - INFO - BM25 index built for 61022 documents
+2026-01-15 16:44:45,267 - INFO - Loading faiss with AVX512 support.
+2026-01-15 16:44:45,285 - INFO - Successfully loaded faiss with AVX512 support.
+2026-01-15 16:44:45,288 - ERROR - Failed to load FAISS index: Error in faiss::FileIOReader::FileIOReader(const char*) at /project/third-party/faiss/faiss/impl/io.cpp:69: Error: 'f' failed: could not open /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/index.faiss for reading: No such file or directory
+2026-01-15 16:44:45,288 - INFO - Creating FAISS index from documents...
+2026-01-15 16:44:45,300 - INFO - Encoding 61022 documents for indexing...
+2026-01-15 16:44:45,300 - INFO - Encoding 61022 texts...
+2026-01-15 16:50:09,089 - INFO - ======================================================================
+2026-01-15 16:50:09,089 - INFO - HYBRID SEARCH RETRIEVAL PIPELINE - TEST PHASE
+2026-01-15 16:50:09,089 - INFO - ======================================================================
+2026-01-15 16:50:09,089 - INFO - Configuration:
+2026-01-15 16:50:09,089 - INFO -   Embedding Model: BAAI/bge-m3
+2026-01-15 16:50:09,089 - INFO -   Device: cpu
+2026-01-15 16:50:09,089 - INFO -   Similarity Metric: cosine
+2026-01-15 16:50:09,089 - INFO -   Input File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:50:09,090 - INFO -   Output File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:50:09,090 - INFO - ======================================================================
+
+2026-01-15 16:50:09,090 - INFO - Initializing pipeline components...
+2026-01-15 16:50:11,611 - INFO - Loading embedding model: BAAI/bge-m3
+2026-01-15 16:50:11,612 - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2026-01-15 16:50:17,848 - INFO - Model loaded on device: cpu
+2026-01-15 16:50:17,848 - INFO - Max sequence length: 8192
+2026-01-15 16:50:17,848 - INFO - Components initialized
+2026-01-15 16:50:17,848 - INFO - Loading queries from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:50:17,850 - INFO - Loaded 507 queries from 4 collections
+2026-01-15 16:50:17,850 - INFO -   - fiqa: 77 queries
+2026-01-15 16:50:17,850 - INFO -   - ibmcloud: 131 queries
+2026-01-15 16:50:17,850 - INFO -   - clapnq: 142 queries
+2026-01-15 16:50:17,850 - INFO -   - govt: 157 queries
+2026-01-15 16:50:17,850 - INFO - ======================================================================
+2026-01-15 16:50:17,850 - INFO - Processing Collection: fiqa
+2026-01-15 16:50:17,850 - INFO - Number of queries: 77
+2026-01-15 16:50:17,850 - INFO - Weights - BM25: 0.3, Vector: 0.7
+2026-01-15 16:50:17,850 - INFO - ======================================================================
+2026-01-15 16:50:17,850 - INFO - Creating new retriever for collection 'fiqa'
+2026-01-15 16:50:17,850 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 16:50:18,101 - INFO - Loaded 61022 documents from corpus
+2026-01-15 16:50:18,101 - INFO - Loaded corpus for 'fiqa': 61022 documents
+2026-01-15 16:50:21,542 - INFO - BM25 index built for 61022 documents
+2026-01-15 16:50:21,542 - INFO - Checking FAISS index at: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 16:50:21,543 - INFO - Loading faiss with AVX512 support.
+2026-01-15 16:50:21,560 - INFO - Successfully loaded faiss with AVX512 support.
+2026-01-15 16:50:21,564 - ERROR - Failed to load FAISS index: Error in faiss::FileIOReader::FileIOReader(const char*) at /project/third-party/faiss/faiss/impl/io.cpp:69: Error: 'f' failed: could not open /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/index.faiss for reading: No such file or directory
+2026-01-15 16:50:21,564 - INFO - Creating FAISS index from documents...
+2026-01-15 16:50:21,575 - INFO - Encoding 61022 documents for indexing...
+2026-01-15 16:50:21,576 - INFO - Encoding 61022 texts...
+2026-01-15 16:52:57,941 - INFO - ======================================================================
+2026-01-15 16:52:57,941 - INFO - HYBRID SEARCH RETRIEVAL PIPELINE - TEST PHASE
+2026-01-15 16:52:57,941 - INFO - ======================================================================
+2026-01-15 16:52:57,941 - INFO - Configuration:
+2026-01-15 16:52:57,941 - INFO -   Embedding Model: BAAI/bge-m3
+2026-01-15 16:52:57,941 - INFO -   Device: cpu
+2026-01-15 16:52:57,941 - INFO -   Similarity Metric: cosine
+2026-01-15 16:52:57,941 - INFO -   Input File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:52:57,941 - INFO -   Output File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:52:57,941 - INFO - ======================================================================
+
+2026-01-15 16:52:57,941 - INFO - Initializing pipeline components...
+2026-01-15 16:53:00,452 - INFO - Loading embedding model: BAAI/bge-m3
+2026-01-15 16:53:00,453 - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2026-01-15 16:53:06,682 - INFO - Model loaded on device: cpu
+2026-01-15 16:53:06,682 - INFO - Max sequence length: 8192
+2026-01-15 16:53:06,682 - INFO - Components initialized
+2026-01-15 16:53:06,682 - INFO - Loading queries from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:53:06,684 - INFO - Loaded 507 queries from 4 collections
+2026-01-15 16:53:06,684 - INFO -   - fiqa: 77 queries
+2026-01-15 16:53:06,684 - INFO -   - ibmcloud: 131 queries
+2026-01-15 16:53:06,684 - INFO -   - clapnq: 142 queries
+2026-01-15 16:53:06,684 - INFO -   - govt: 157 queries
+2026-01-15 16:53:06,684 - INFO - ======================================================================
+2026-01-15 16:53:06,684 - INFO - Processing Collection: fiqa
+2026-01-15 16:53:06,684 - INFO - Number of queries: 77
+2026-01-15 16:53:06,684 - INFO - Weights - BM25: 0.3, Vector: 0.7
+2026-01-15 16:53:06,684 - INFO - ======================================================================
+2026-01-15 16:53:06,684 - INFO - Creating new retriever for collection 'fiqa'
+2026-01-15 16:53:06,684 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 16:53:06,933 - INFO - Loaded 61022 documents from corpus
+2026-01-15 16:53:06,933 - INFO - Loaded corpus for 'fiqa': 61022 documents
+2026-01-15 16:53:10,336 - INFO - BM25 index built for 61022 documents
+2026-01-15 16:53:10,336 - INFO - Checking FAISS index at: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 16:53:10,336 - INFO - Looking for index file: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/faiss.index
+2026-01-15 16:53:10,336 - INFO - Loading FAISS index from folder: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 16:53:10,337 - INFO - Loading faiss with AVX512 support.
+2026-01-15 16:53:10,354 - INFO - Successfully loaded faiss with AVX512 support.
+2026-01-15 16:53:10,357 - ERROR - Failed to load FAISS index: Error in faiss::FileIOReader::FileIOReader(const char*) at /project/third-party/faiss/faiss/impl/io.cpp:69: Error: 'f' failed: could not open /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/index.faiss for reading: No such file or directory
+2026-01-15 16:53:10,357 - INFO - Creating FAISS index from documents...
+2026-01-15 16:53:10,370 - INFO - Encoding 61022 documents for indexing...
+2026-01-15 16:53:10,371 - INFO - Encoding 61022 texts...
+2026-01-15 16:55:43,025 - INFO - ======================================================================
+2026-01-15 16:55:43,025 - INFO - HYBRID SEARCH RETRIEVAL PIPELINE - TEST PHASE
+2026-01-15 16:55:43,025 - INFO - ======================================================================
+2026-01-15 16:55:43,025 - INFO - Configuration:
+2026-01-15 16:55:43,025 - INFO -   Embedding Model: BAAI/bge-m3
+2026-01-15 16:55:43,025 - INFO -   Device: cpu
+2026-01-15 16:55:43,025 - INFO -   Similarity Metric: cosine
+2026-01-15 16:55:43,025 - INFO -   Input File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:55:43,025 - INFO -   Output File: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/results/submission.jsonl
+2026-01-15 16:55:43,025 - INFO - ======================================================================
+
+2026-01-15 16:55:43,025 - INFO - Initializing pipeline components...
+2026-01-15 16:55:45,542 - INFO - Loading embedding model: BAAI/bge-m3
+2026-01-15 16:55:45,543 - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2026-01-15 16:55:51,787 - INFO - Model loaded on device: cpu
+2026-01-15 16:55:51,787 - INFO - Max sequence length: 8192
+2026-01-15 16:55:51,787 - INFO - Components initialized
+2026-01-15 16:55:51,787 - INFO - Loading queries from /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/data_test_phase/rag_taskAC_fullconversation_rewritten.jsonl
+2026-01-15 16:55:51,789 - INFO - Loaded 507 queries from 4 collections
+2026-01-15 16:55:51,789 - INFO -   - fiqa: 77 queries
+2026-01-15 16:55:51,789 - INFO -   - ibmcloud: 131 queries
+2026-01-15 16:55:51,789 - INFO -   - clapnq: 142 queries
+2026-01-15 16:55:51,789 - INFO -   - govt: 157 queries
+2026-01-15 16:55:51,789 - INFO - ======================================================================
+2026-01-15 16:55:51,789 - INFO - Processing Collection: fiqa
+2026-01-15 16:55:51,789 - INFO - Number of queries: 77
+2026-01-15 16:55:51,789 - INFO - Weights - BM25: 0.3, Vector: 0.7
+2026-01-15 16:55:51,789 - INFO - ======================================================================
+2026-01-15 16:55:51,789 - INFO - Creating new retriever for collection 'fiqa'
+2026-01-15 16:55:51,789 - INFO - Loading corpus from /home/jovyan/work/nttqua/mt-rag-benchmark/corpora/passage_level/fiqa.jsonl
+2026-01-15 16:55:52,039 - INFO - Loaded 61022 documents from corpus
+2026-01-15 16:55:52,039 - INFO - Loaded corpus for 'fiqa': 61022 documents
+2026-01-15 16:55:55,465 - INFO - BM25 index built for 61022 documents
+2026-01-15 16:55:55,466 - INFO - Checking FAISS index at: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa
+2026-01-15 16:55:55,466 - INFO - Looking for index file: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/faiss.index
+2026-01-15 16:55:55,466 - INFO - Found faiss.index, preparing to load...
+2026-01-15 16:55:55,573 - INFO - Loading FAISS index from folder: /home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/.temp_lc_index
+2026-01-15 16:55:55,573 - INFO - Loading faiss with AVX512 support.
+2026-01-15 16:55:55,591 - INFO - Successfully loaded faiss with AVX512 support.
+2026-01-15 16:55:55,709 - ERROR - Failed to load FAISS index: [Errno 2] No such file or directory: '/home/jovyan/work/nttqua/mt-rag-benchmark/subtask_A_testphase/indexes/fiqa/.temp_lc_index/index.pkl'
+2026-01-15 16:55:55,709 - INFO - Creating FAISS index from documents...
+2026-01-15 16:55:55,721 - INFO - Encoding 61022 documents for indexing...
+2026-01-15 16:55:55,722 - INFO - Encoding 61022 texts...
